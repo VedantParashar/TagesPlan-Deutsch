@@ -5,7 +5,18 @@ All notable changes to Tagesplan Deutsch. Versions follow `MAJOR.MINOR.PATCH`:
 - **MINOR**: new features or new content (for example new units or a new practice type)
 - **PATCH**: fixes and small improvements
 
-## [1.0.1] – 2026-11-26
+## [1.1.0] – 2026-11-26
+
+### Added
+- **Progress file:** "Save progress file" downloads all your progress (tasks done, flashcards, hours, scores) as a separate `.json` file. "Load progress file" restores it in any version, on any computer.
+- When the app has no progress yet, it offers to load a progress file ("Coming from an older version?").
+- Reminder to save a progress file when progress only lives in the browser and the last backup is a week old or more.
+- Saved progress is upgraded automatically when the data format changes, so new versions continue where you left off.
+
+### Changed
+- The Backup card is now "Your progress", showing where progress is stored and the date of the last file.
+
+ – 2026-11-26
 
 ### Fixed
 - Vocabulary words were hard to read in dark mode because of the yellow highlight. The highlight is now a soft band under the word, and readable in both themes.

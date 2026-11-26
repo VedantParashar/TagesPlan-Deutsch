@@ -36,6 +36,16 @@ There are two ways to use it:
 
 > The AI features run on Claude's built-in app platform (artifacts). They don't work with other AI assistants. The browser version without AI works anywhere.
 
+## Your progress & updates
+
+Your progress is kept **separate from the app file**, so updating never resets it:
+
+- **Inside Claude:** progress is saved to your Claude account. Republishing a new version keeps it automatically.
+- **GitHub Pages link:** progress stays in your browser, because the address never changes between versions.
+- **Downloaded file:** browsers may treat each new file as a different app. Before updating, use **Woche → Save progress file**, then open the new version and click **Load progress file**.
+
+The progress file is plain JSON (`tagesplan-progress-YYYY-MM-DD.json`). It also lets you move to another computer.
+
 ## Versions
 
 Every release is listed in [CHANGELOG.md](CHANGELOG.md) and on the [Releases page](../../releases). Releases are automatic: bumping the version in `src/index.html` and pushing to `main` publishes a new release with the app file attached. The app shows its version under **Woche → Backup**.

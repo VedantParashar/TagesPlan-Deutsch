@@ -2,6 +2,10 @@
 
 Single-file German learning app. Source in `src/` (index.html + curriculum.json); `tools/build.py` embeds the JSON and writes `docs/index.html` (GitHub Pages) and `dist/` (release file, git-ignored).
 
+## Progress data (never break it)
+- Progress is stored against unit ids (`a1u1`…) and task keys (`v1`, `nw`, `gr`…). Never rename or reuse them. Add new units with new ids.
+- If the state shape changes, bump `schema` and upgrade old data in `migrate()` in src/index.html. Old progress files must keep loading.
+
 ## Releasing a new version
 1. Make the change in `src/`.
 2. Bump `const VERSION='x.y.z'` in `src/index.html` (MAJOR.MINOR.PATCH rules are at the top of CHANGELOG.md).

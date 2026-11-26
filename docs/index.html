@@ -135,6 +135,7 @@ textarea{min-height:120px;resize:vertical}
   <button class="btn sm hide" id="install">Install as Mac app</button>
 </div></header>
 
+<input type="file" id="pfile" accept=".json,application/json" class="hide" aria-hidden="true">
 <main class="wrap" id="app"><p class="empty">Loading your plan…</p></main>
 
 <div class="tutor" id="tutor">
@@ -158,7 +159,7 @@ const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ds(d)};
 const mondayOf=s=>{const d=parse(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return ds(d)};
 const dow=s=>(parse(s).getDay()+6)%7;
 const today=()=>ds(new Date());
-const VERSION='1.0.1';
+const VERSION='1.1.0';
 const DAYS=['Mo','Di','Mi','Do','Fr','Sa','So'];
 const fmt=(s,o)=>parse(s).toLocaleDateString('de-DE',o||{weekday:'long',day:'numeric',month:'long'});
 const r5=n=>Math.max(5,Math.round(n/5)*5);
@@ -172,23 +173,23 @@ function toast(t){const e=document.createElement('div');e.className='toast';e.te
 
 /* ---------- state ---------- */
 const LS='tagesplan-de-v1';
-const blank=()=>({v:1,updatedAt:0,studyDays:[0,1,2,3,4,5,6],weeks:{},defaultWeek:600,done:{},scores:{},cards:{},log:{},extra:{},reviewDone:{},reads:{},gen:{}});
+const blank=()=>({v:1,schema:1,lastExport:null,updatedAt:0,studyDays:[0,1,2,3,4,5,6],weeks:{},defaultWeek:600,done:{},scores:{},cards:{},log:{},extra:{},reviewDone:{},reads:{},gen:{}});
 const HOOK={};let S=blank(), CUR=null, TASKS=[], view='today', open=null, A={};
-let db=null,col=null,sample=null,tts=null,dict=null,desk=null,saving=Promise.resolve(),saveT=null;
-try{const l=JSON.parse(localStorage.getItem(LS)||'null');if(l&&l.v)S=Object.assign(blank(),l)}catch(e){}
+let db=null,col=null,sample=null,tts=null,dict=null,desk=null,dl=null,saving=Promise.resolve(),saveT=null;
+try{const l=JSON.parse(localStorage.getItem(LS)||'null');if(l&&l.v)S=migrate(l)}catch(e){}
 function save(){S.updatedAt=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
   if(!col)return;clearTimeout(saveT);saveT=setTimeout(()=>{const snap=JSON.parse(JSON.stringify(S));saving=saving.then(()=>col.doc('state').set(snap)).catch(()=>{$('#sync').textContent='Sync paused – saved on this device'})},700)}
 const dataOf=s=>{if(!s)return null;if(typeof s.data==='function')return s.data();if(s.exists===false)return null;if('data' in s)return s.data;return s};
 async function initCaps(){
   const use=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
-  [sample,tts,dict,desk]=await Promise.all([use('sample'),use('tts'),use('dictation'),use('desktop')]);
+  [sample,tts,dict,desk,dl]=await Promise.all([use('sample'),use('tts'),use('dictation'),use('desktop'),use('downloads')]);
   try{if(desk&&desk.install&&await desk.install.state()==='available')$('#install').classList.remove('hide')}catch(e){}
   try{
     const d=await use('db'),u=await use('user');
     if(d&&u){const id=await u.id();db=d;col=d.collection('data/users/'+id);
       const t=new Promise((_,rej)=>setTimeout(()=>rej('timeout'),10000));
       const remote=dataOf(await Promise.race([col.doc('state').get(),t]));
-      if(remote&&remote.v&&(remote.updatedAt||0)>(S.updatedAt||0)){S=Object.assign(blank(),remote);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+      if(remote&&remote.v&&(remote.updatedAt||0)>(S.updatedAt||0)){S=migrate(remote);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
       else if(S.updatedAt)save();
       $('#sync').textContent='Saved to your account';
     }else $('#sync').textContent='Saved on this device';
@@ -375,6 +376,33 @@ function reviewHTML(){
   return `<p class="note">${A.rq.length} cards left</p><div class="fc"><div><div class="front">${esc(c.de)}</div>${A.show?`<div class="back">${esc(c.en)}</div>`:''}</div></div>
    <div class="btns">${spk(c.de)}${A.show?`<button class="btn red" data-act="g" data-g="0">Again</button><button class="btn" data-act="g" data-g="1">Hard</button><button class="btn pri" data-act="g" data-g="2">Good</button><button class="btn" data-act="g" data-g="3">Easy</button>`:`<button class="btn pri" data-act="rshow">Show meaning</button>`}</div>`}
 
+/* ---------- progress file (kept separate from the app) ---------- */
+// Progress never lives in the app file. Old saves are upgraded here, so a new
+// version always continues where the last one stopped. Unit ids and task keys
+// must never be renamed, because progress is stored against them.
+function migrate(x){const m=Object.assign(blank(),x||{});m.schema=1;return m}
+function readProgress(text){const o=JSON.parse(text);const st=o&&o.app==='tagesplan-deutsch'?o.state:o;if(!st||!st.v)throw 0;return {st:migrate(st),from:o.appVersion||'?',at:o.exportedAt||null}}
+async function exportProgress(){
+  const fn='tagesplan-progress-'+today()+'.json';
+  const data=JSON.stringify({app:'tagesplan-deutsch',schema:1,appVersion:VERSION,exportedAt:new Date().toISOString(),state:S});
+  try{
+    if(dl)await dl.save({filename:fn,data});
+    else if(window.claude){await navigator.clipboard.writeText(data);toast('Copied – downloads are off here');return}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+    S.lastExport=today();save();render();toast('Progress file saved')
+  }catch(e){toast('Not saved – try again')}
+}
+const localOnly=()=>!col;
+const hasProgress=()=>Object.keys(S.done).length||Object.keys(S.cards).length;
+function backupNudge(){
+  if(!localOnly())return '';
+  if(!hasProgress())return `<div class="card" style="margin-top:18px"><b>Coming from an older version?</b><p class="note" style="margin:4px 0 10px">Load your progress file and you continue exactly where you stopped.</p><button class="btn sm" data-act="pickfile">Load progress file</button></div>`;
+  const old=!S.lastExport||(parse(today())-parse(S.lastExport))/864e5>=7;
+  return old?`<div class="card" style="margin-top:18px;border-color:var(--red)"><b>Back up your progress</b><p class="note" style="margin:4px 0 10px">Your progress is only stored in this browser${S.lastExport?' – last backup '+esc(fmt(S.lastExport,{day:'numeric',month:'short'})):''}. Save a progress file before updating to a new version.</p><button class="btn sm pri" data-act="export">Save progress file</button></div>`:'';
+}
+function pendingHTML(){const p=A.pending;if(!p)return '';
+  return `<div class="fb"><b>Load this progress?</b><p class="note">From version ${esc(p.from)}${p.at?', saved '+esc(fmt(p.at.slice(0,10),{day:'numeric',month:'short',year:'numeric'})):''}: ${Object.keys(p.st.done).length} tasks done, ${Object.keys(p.st.cards).length} words. This replaces the progress currently in the app.</p><div class="btns"><button class="btn pri sm" data-act="loadgo">Replace and continue</button><button class="btn sm" data-act="loadno">Cancel</button></div></div>`}
+
 /* ---------- views ---------- */
 function todayView(){
   const d=today(),P=todayPlan(),cur=firstOpen(),wk=mondayOf(d),wm=weekMin(wk),wd=weekDone(wk);
@@ -391,7 +419,7 @@ function todayView(){
    <p class="sub">${rest?'Rest day – nothing planned. Your plan simply continues on your next study day.':`About ${P.budget} min planned today${cur?` · you're in ${cur.level.id}, Unit ${cur.level.units.indexOf(cur.unit)+1}: ${esc(cur.unit.title)}`:''}`}</p>
    ${P.items.length?`<ul class="plan">${items}</ul>`:`<div class="card empty" style="margin-top:22px"><h2>${cur?'Nothing scheduled today':'Kurs komplett!'}</h2><p>${cur?'Enjoy the day, or study anyway.':'You finished every unit through B2.'}</p></div>`}
    ${cur?`<div class="btns" style="margin-top:16px"><button class="btn" data-act="more">${rest?'Study anyway':'Have more time? Add the next task'}</button></div>`:''}
-   <p class="note" style="margin-top:14px">Missed a day? Nothing piles up – unfinished tasks just move to your next study day, and the finish dates on the right adjust.</p>
+   <p class="note" style="margin-top:14px">Missed a day? Nothing piles up – unfinished tasks just move to your next study day, and the finish dates on the right adjust.</p>${backupNudge()}${A.pending&&view==='today'?pendingHTML():''}
   </section><aside class="side">
    <div class="card"><div class="kind">This week</div><div class="row" style="align-items:baseline"><span class="big">${Math.round(wd/6)/10}</span><span>of ${Math.round(wm/6)/10} h</span></div>
     <div class="meter" style="margin:10px 0"><i style="width:${Math.min(100,wd/Math.max(1,wm)*100)}%"></i></div>
@@ -415,7 +443,9 @@ function weekView(){
   <div class="card"><div class="kind">Finish dates at this week's pace</div>${pr.map(p=>`<div class="lvl"><b>${p.L.id}</b><div class="meter"><i style="width:${p.pct}%"></i></div><span>${p.rem?(p.date?esc(fmt(p.date,{day:'numeric',month:'short',year:'numeric'})):''):'done'}</span></div>`).join('')}<p class="note">Planned study time: A1 ≈ ${pr[0].hours} h, A2 ≈ ${pr[1].hours} h, B1 ≈ ${pr[2].hours} h, B2 ≈ ${pr[3].hours} h, plus daily flashcard review.</p></div></div>
   <div class="grid2"><div class="card week"><div class="kind">Next 7 days</div><ul>${pv.map(p=>`<li><b>${esc(fmt(p.d,{weekday:'short',day:'numeric',month:'short'}))}</b><span>${p.b?p.list.map(t=>esc(t.title)).join(' · ')||'—':'<span class="note">Rest day</span>'}</span><span class="note">${p.b?p.b+' min':''}</span></li>`).join('')}</ul></div>
   <div class="card"><div class="kind">Last 6 weeks</div><div class="hist" style="margin-top:8px">${hist.map(h=>`<div><span>${esc(fmt(h.w,{day:'numeric',month:'short'}))}</span><div class="meter"><i style="width:${Math.min(100,h.d/Math.max(1,h.t)*100)}%"></i></div><span>${Math.round(h.d/6)/10} / ${Math.round(h.t/6)/10} h</span></div>`).join('')}</div></div>
-  <div class="card"><div class="kind">Backup</div><p class="note">Progress is saved automatically. You can also copy a backup or restore one. App version ${VERSION}.</p><div class="btns"><button class="btn sm" data-act="copy">Copy backup</button><button class="btn sm" data-act="imp">Restore backup</button></div><textarea id="impt" class="${A.imp?'':'hide'}" placeholder="Paste backup here" style="margin-top:10px"></textarea>${A.imp?'<div class="btns"><button class="btn pri sm" data-act="impgo">Restore</button></div>':''}</div></div>`;
+  <div class="card"><div class="kind">Your progress</div><p class="note">${localOnly()?'Saved in this browser only. Keep a progress file so a new version (or another computer) continues where you left off.':'Saved to your Claude account, separate from the app – updates never touch it. A progress file is an extra backup.'}${S.lastExport?' Last file: '+esc(fmt(S.lastExport,{day:'numeric',month:'short'}))+'.':''} App version ${VERSION}.</p>
+  <div class="btns"><button class="btn sm pri" data-act="export">Save progress file</button><button class="btn sm" data-act="pickfile">Load progress file</button><button class="btn sm" data-act="imp">Paste instead</button></div>
+  ${pendingHTML()}<textarea id="impt" class="${A.imp?'':'hide'}" placeholder="Paste progress here" style="margin-top:10px"></textarea>${A.imp?'<div class="btns"><button class="btn pri sm" data-act="impgo">Load</button></div>':''}</div></div>`;
 }
 function cardsView(){
   const due=dueCards().length,ids=Object.keys(S.cards),boxes=[0,0,0,0,0,0,0,0,0];ids.forEach(id=>boxes[S.cards[id].box]++);
@@ -505,13 +535,17 @@ document.addEventListener('click',async e=>{
   case 'hrs':{const w=b.dataset.w;S.weeks[w]=Math.max(0,Math.min(3000,weekMin(w)+ +b.dataset.d));save();render();break}
   case 'sethrs':S.weeks[b.dataset.w]=+b.dataset.h*60;save();render();break;
   case 'day':{const i=+b.dataset.i;S.studyDays=S.studyDays.includes(i)?S.studyDays.filter(x=>x!==i):[...S.studyDays,i].sort();if(!S.studyDays.length)S.studyDays=[i];save();render();break}
-  case 'copy':try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Backup copied')}catch(x){toast('Copy blocked here')}break;
+  case 'export':exportProgress();break;
+  case 'pickfile':$('#pfile').click();break;
+  case 'loadgo':if(A.pending){S=A.pending.st;S.lastExport=today();A={};save();render();toast('Welcome back – progress loaded')}break;
+  case 'loadno':A.pending=null;render();break;
   case 'imp':A.imp=!A.imp;render();break;
-  case 'impgo':try{const v=JSON.parse($('#impt').value);if(!v||!v.v)throw 0;S=Object.assign(blank(),v);A={};save();render();toast('Restored')}catch(x){toast('That backup could not be read')}break;
+  case 'impgo':try{A.pending=readProgress($('#impt').value);A.imp=false;render()}catch(x){toast('That backup could not be read')}break;
   case 'topen':$('#tpanel').classList.toggle('hide');$('#tin').focus();break;
   case 'tclose':$('#tpanel').classList.add('hide');break;
   }
 });
+document.addEventListener('change',async e=>{if(e.target.id!=='pfile')return;const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;try{A.pending=readProgress(await f.text());render()}catch(x){toast('That file is not a Tagesplan progress file')}});
 document.addEventListener('input',e=>{if(e.target.id==='search'){A.search=e.target.value;const p=e.target.selectionStart;render();const s=$('#search');if(s){s.focus();s.setSelectionRange(p,p)}}if(e.target.id==='ptext')A.text=e.target.value});
 document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;const fc=$('.fc');if(!fc)return;
   if(e.key===' '){const s=document.querySelector('[data-act=rshow],[data-act=vshow]');if(s){e.preventDefault();s.click()}}
