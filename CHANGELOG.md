@@ -5,6 +5,11 @@ All notable changes to Tagesplan Deutsch. Versions follow `MAJOR.MINOR.PATCH`:
 - **MINOR**: new features or new content (for example new units or a new practice type)
 - **PATCH**: fixes and small improvements
 
+## [1.0.1] – 2026-11-26
+
+### Fixed
+- Vocabulary words were hard to read in dark mode because of the yellow highlight. The highlight is now a soft band under the word, and readable in both themes.
+
 ## [1.0.0] – 2026-11-26
 
 First release.

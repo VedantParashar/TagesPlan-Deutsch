@@ -16,7 +16,7 @@ LAYOUT: plan column left (wide), week card + level progress right; stacks under 
 */
 :root{color-scheme:light dark;
 --bg:light-dark(#fbfaf6,#16211c);--grid:light-dark(#e6ecf0,#1f2d27);--ink:light-dark(#1b2026,#eef1ea);--mute:light-dark(#5d6670,#a9b6ad);
---line:light-dark(#d9dee3,#2e3f37);--card:light-dark(#ffffff,#1b2822);--red:light-dark(#d22b1f,#ff7a6e);--hl:light-dark(#ffe45c,#d9c23a);--hlink:light-dark(#3b2f00,#1a1600);--ok:light-dark(#1f6b45,#7fd3a3);--soft:light-dark(#f2f0e8,#22312a)}
+--line:light-dark(#d9dee3,#2e3f37);--card:light-dark(#ffffff,#1b2822);--red:light-dark(#d22b1f,#ff7a6e);--hl:light-dark(#ffe45c,#d9c23a);--hlw:light-dark(#ffe76f,rgba(217,194,58,.32));--hlink:light-dark(#3b2f00,#1a1600);--ok:light-dark(#1f6b45,#7fd3a3);--soft:light-dark(#f2f0e8,#22312a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -63,7 +63,7 @@ nav button[aria-current=true]{background:var(--ink);color:var(--bg)}
 .links a span{color:var(--mute);font-weight:400;font-size:14px}
 .vlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin:10px 0}
 .w{display:flex;align-items:center;gap:8px;padding:6px 8px;background:var(--card);border-radius:8px;border:1px solid var(--line)}
-.w b{background:linear-gradient(transparent 55%,var(--hl) 55%);padding:0 2px}
+.w b{background:linear-gradient(transparent 62%,var(--hlw) 62%);padding:0 2px}
 .w em{font-style:normal;color:var(--mute);font-size:14px}
 .spk{border:0;background:none;padding:6px;border-radius:8px;flex:none;line-height:0;min-width:36px;min-height:36px}
 .spk svg{width:20px;height:20px}
@@ -158,7 +158,7 @@ const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ds(d)};
 const mondayOf=s=>{const d=parse(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return ds(d)};
 const dow=s=>(parse(s).getDay()+6)%7;
 const today=()=>ds(new Date());
-const VERSION='1.0.0';
+const VERSION='1.0.1';
 const DAYS=['Mo','Di','Mi','Do','Fr','Sa','So'];
 const fmt=(s,o)=>parse(s).toLocaleDateString('de-DE',o||{weekday:'long',day:'numeric',month:'long'});
 const r5=n=>Math.max(5,Math.round(n/5)*5);
