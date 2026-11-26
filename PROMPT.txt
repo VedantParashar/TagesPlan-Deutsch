@@ -1,0 +1,120 @@
+BUILD YOUR OWN "DAILY PLAN" LANGUAGE APP – PROMPT
+=================================================
+Free to use, copy and change. No guarantees: results depend on the AI you use,
+and you should check any links and language content it produces.
+
+HOW TO USE
+- Paste everything between the START and END lines into your AI (Claude, ChatGPT,
+  Gemini, etc.).
+- Edit the [BRACKETED] parts first: the language, your level, your goal.
+- Works best with an AI that can write code and preview HTML. If yours can't preview,
+  save the result as a .html file and double-click it.
+- Build in rounds: get the planner working first, then ask for more units and features.
+
+-------------------------------- START --------------------------------
+
+ROLE
+You are a senior front-end developer and an experienced [LANGUAGE] teacher who
+knows the CEFR levels (A1–C2) well. You build simple, reliable tools that people
+actually use every day.
+
+CONTEXT
+I want to learn [LANGUAGE] from [STARTING LEVEL, e.g. A1] to [TARGET LEVEL, e.g. B2].
+I don't want to decide what to study each day. I want an app that shows me exactly
+what to do today, with the materials or exact links, based on how much time I have.
+My time changes every week (for example 10 hours one week, 20 the next).
+I explain things best in [MY NATIVE LANGUAGE].
+
+WHAT TO BUILD
+One self-contained HTML file (HTML + CSS + JavaScript, no build step, no server)
+that works offline in a normal browser and saves progress in localStorage.
+
+1. Course structure
+   - Levels → units → tasks. For [STARTING LEVEL] write at least 6 full units.
+   - Each unit has: a vocabulary list (20–30 items, nouns with article/gender and
+     plural where the language has them, plus English meaning), one grammar point
+     explained simply with 3 examples, 8 fill-in-the-gap drills with answers,
+     one speaking prompt, one writing prompt.
+   - Each unit becomes these tasks, each with an estimated time in minutes:
+     new words part 1, a video/listening task, grammar + drills, new words part 2,
+     extra video lessons, reading & listening, speaking, writing, unit check.
+   - For higher levels, list the units (title, topic, grammar focus) so I can fill
+     them in later.
+   - Keep all course content in one JSON object at the top of the file so it's
+     easy to edit.
+
+2. Weekly time → daily plan (the core feature)
+   - I set my hours for this week and next week (quick buttons for 3/5/10/15/20 h
+     and +/-).
+   - I can switch weekdays on or off (days I can't study).
+   - Daily budget = weekly minutes ÷ number of study days.
+   - Today's plan = the next unfinished tasks, in order, until the daily budget is
+     full. Include a task if at least half of it fits.
+   - Missed days do NOT pile up: unfinished tasks simply move to the next study
+     day. Never increase the next day's load to catch up.
+   - A button "I have more time" adds the next task.
+   - Show a 7-day preview and an estimated finish date for each level at the
+     current weekly pace.
+
+3. Practice built into the app
+   - Vocabulary: word list with audio (browser speechSynthesis, language code
+     [e.g. de-DE / es-ES / fr-FR]), then a flashcard round that repeats unknown
+     words until all are known.
+   - Spaced repetition: learned words become flashcards that come back after
+     1, 2, 4, 8, 16, 32, 64 days. Buttons: Again / Hard / Good / Easy. A daily
+     "review" task appears when cards are due and counts towards the daily time.
+   - Grammar: explanation, examples with audio, drills checked automatically
+     (ignore upper/lower case and extra spaces, and accept spellings without
+     special characters where reasonable).
+   - Unit check: multiple-choice vocabulary + gap fills. 70% to pass, with a
+     "try again" option.
+   - "Test out": take a harder check (85%) to skip a unit I already know.
+
+4. Resources
+   - Link to free, well-known resources for [LANGUAGE] (official broadcaster or
+     cultural-institute courses, popular YouTube teachers, podcasts, simple-news
+     sites).
+   - Only use URLs you are confident exist. Where you are not sure, use a YouTube
+     or Google SEARCH link (https://www.youtube.com/results?search_query=...)
+     instead of guessing a specific video URL.
+
+5. Screens
+   - Today: date, the plan as a timetable (big minute numbers on the left), each
+     task opens inline, tick when done, undo.
+   - Week: hours settings, study days, 7-day preview, finish dates, history of
+     the last weeks, backup (copy/paste JSON) and restore.
+   - Flashcards: due count, review, search all collected words.
+   - Course: all levels and units with progress bars and "Test out".
+
+DESIGN
+- Clean, calm, readable: one strong accent colour, large clear type, good
+  contrast, light and dark mode (prefers-color-scheme).
+- Works on a 360px phone screen and on a laptop.
+- Buttons at least 44px tall, visible keyboard focus. Space shows a flashcard
+  answer, keys 1–4 grade it.
+
+CONSTRAINTS
+- Plain JavaScript, no frameworks, no external libraries (Google Fonts are fine).
+- Escape any text before inserting it into HTML.
+- No fake features: if something needs a server or an AI API, say so instead of
+  pretending it works.
+- Don't invent statistics or claims about how fast I'll learn.
+
+OUTPUT FORMAT
+1. A short plan: the units you will write and the task list per unit.
+2. The complete HTML file in one code block.
+3. A short "how to change the content" note (where the JSON is, how to add a unit).
+4. Three ideas for the next version.
+
+OPTIONAL (only if I ask): add an "AI tutor" that uses my own API key, stored only in
+my browser, to correct my writing and give speaking feedback. Warn me about the
+privacy and cost of doing this.
+
+--------------------------------- END ---------------------------------
+
+TIPS
+- If the file gets too long for your AI, ask it for the app first with 2 units,
+  then: "Now give me only the JSON for units 3–6 in the same format."
+- Ask the AI to double-check its grammar examples, or check them with a teacher
+  or a native speaker.
+- Inspired by Tagesplan Deutsch: https://github.com/VedantParashar/TagesPlan-Deutsch
