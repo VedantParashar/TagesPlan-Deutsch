@@ -1,0 +1,46 @@
+name: Release
+
+# Runs on every push to main. If the version in src/index.html has no tag yet,
+# it builds the app and publishes a GitHub release with the changelog notes and
+# the single-file app attached. Pushing without a version bump does nothing.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build single-file app
+        run: python3 tools/build.py
+
+      - name: Read version
+        id: v
+        run: echo "version=$(grep -oP "const VERSION='\K[^']+" src/index.html)" >> "$GITHUB_OUTPUT"
+
+      - name: Skip if already released
+        id: t
+        run: |
+          if git rev-parse "v${{ steps.v.outputs.version }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish release
+        if: steps.t.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${{ steps.v.outputs.version }}"
+          python3 tools/release_notes.py "$V" > notes.md
+          gh release create "v$V" "dist/TagesPlan-Deutsch-v$V.html" \
+            --target "${{ github.sha }}" --title "v$V" --notes-file notes.md

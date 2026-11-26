@@ -38,7 +38,7 @@ There are two ways to use it:
 
 ## Versions
 
-Every release is listed in [CHANGELOG.md](CHANGELOG.md) and on the [Releases page](../../releases). The app shows its version under **Woche → Backup**.
+Every release is listed in [CHANGELOG.md](CHANGELOG.md) and on the [Releases page](../../releases). Releases are automatic: bumping the version in `src/index.html` and pushing to `main` publishes a new release with the app file attached. The app shows its version under **Woche → Backup**.
 
 ## Project structure
 
