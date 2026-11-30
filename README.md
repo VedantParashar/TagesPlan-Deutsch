@@ -7,10 +7,11 @@
 ## What it does
 
 - **Plans each day from your weekly hours.** Set 10 h this week and 20 h next week, and each day's plan and the finish date for each level adjust.
-- **No pile-ups.** Missed a day? The work moves to your next study day instead of doubling up tomorrow.
+- **No pile-ups.** Missed a day? The work moves to your next study day instead of doubling up tomorrow. On a noisy train? Press **Not now** on a task and the next one moves up.
+- **Reviews never take over.** Flashcards are capped at a quarter of the day's time, so new lessons always move forward.
 - **Complete A1 course built in.** 12 units, each with 28 words, a grammar lesson with drills, speaking and writing tasks, and a unit check.
 - **A2 → B2 roadmap.** 30 more units. When you run the app inside Claude, Claude writes each unit's words, grammar and exercises the first time you open it, then saves them.
-- **Flashcards that come back on a schedule.** Each word returns after 1, 2, 4, 8, 16… days, so you see it again just before you'd forget it. Every word has audio.
+- **Flashcards that come back on a schedule.** Each word returns after 1, 2, 4, 8, 16… days, so you see it again just before you'd forget it. You recall the German **with article and plural**, nouns are colour-coded by gender, and every word has audio (with a slow mode).
 - **Real resources:** DW *Nicos Weg* episodes, Easy German, Learn German with Anja, Goethe word lists and practice tests, nachrichtenleicht.
 - **AI tutor** (inside Claude): corrects your speaking and writing, shows how a native would say it, writes reading texts at your level, and answers questions.
 - **Test out** of units you already know.

@@ -53,6 +53,9 @@ that works offline in a normal browser and saves progress in localStorage.
    - Missed days do NOT pile up: unfinished tasks simply move to the next study
      day. Never increase the next day's load to catch up.
    - A button "I have more time" adds the next task.
+   - Every task has a "Not now" button: it leaves today's plan (the next task
+     moves up) and comes first on the next study day. Useful on a noisy train
+     when the next task is speaking.
    - Show a 7-day preview and an estimated finish date for each level at the
      current weekly pace.
 
@@ -63,9 +66,24 @@ that works offline in a normal browser and saves progress in localStorage.
    - Spaced repetition: learned words become flashcards that come back after
      1, 2, 4, 8, 16, 32, 64 days. Buttons: Again / Hard / Good / Easy. A daily
      "review" task appears when cards are due and counts towards the daily time.
+   - CAP the review: at most 25% of today's minutes (and max ~40 cards). Older
+     overdue cards first, the rest wait until tomorrow. Otherwise one busy week
+     turns into days of nothing but flashcards.
+   - Review direction: show the meaning, ask for the target word. For languages
+     with grammatical gender, the learner must recall article + plural
+     (e.g. der Tisch, -e); colour-code genders and tell them to grade "Hard" or
+     "Again" if the article was wrong.
    - Grammar: explanation, examples with audio, drills checked automatically
-     (ignore upper/lower case and extra spaces, and accept spellings without
-     special characters where reasonable).
+     (ignore upper/lower case and extra spaces). Do NOT strip special letters:
+     different letters can mean different words (German: schon/schön,
+     zahlen/zählen). Only accept the official fallback spellings (ä=ae, ö=oe,
+     ü=ue, ß=ss, or your language's equivalent).
+   - Audio speed toggle (normal / slow, about 0.7x). Browser voices vary a lot
+     by device, so say so in the app.
+   - Speaking and writing tasks: show a self-check list (e.g. "used 3 new
+     words", "verb position", "checked noun genders", "re-read for spelling")
+     that must all be ticked before "Done", plus a model answer to compare with
+     afterwards.
    - Unit check: multiple-choice vocabulary + gap fills. 70% to pass, with a
      "try again" option.
    - "Test out": take a harder check (85%) to skip a unit I already know.
@@ -100,11 +118,17 @@ CONSTRAINTS
   pretending it works.
 - Don't invent statistics or claims about how fast I'll learn.
 
-OUTPUT FORMAT
-1. A short plan: the units you will write and the task list per unit.
-2. The complete HTML file in one code block.
-3. A short "how to change the content" note (where the JSON is, how to add a unit).
-4. Three ideas for the next version.
+OUTPUT FORMAT – WORK IN TURNS (important, so nothing gets cut off)
+Turn 1 (now): a short plan (units + task list per unit), then the complete HTML
+  app with ONLY Unit 1 filled in, plus a note on where the course JSON is.
+  End by telling me exactly what to send next.
+Turn 2, 3, …: when I write "next units", give ONLY the JSON for the next
+  1–2 units in exactly the same format, ready to paste into the course object.
+  Full quality every time: real example sentences, correct articles/plurals,
+  8 drills per unit.
+Final turn: three ideas for the next version.
+Never shorten later units or skip fields to save space. If you run out of
+room, stop and say "continue" instead.
 
 OPTIONAL (only if I ask): add an "AI tutor" that uses my own API key, stored only in
 my browser, to correct my writing and give speaking feedback. Warn me about the
@@ -113,8 +137,12 @@ privacy and cost of doing this.
 --------------------------------- END ---------------------------------
 
 TIPS
-- If the file gets too long for your AI, ask it for the app first with 2 units,
-  then: "Now give me only the JSON for units 3–6 in the same format."
+- Keep the course content in its own JSON (or separate files per level) so
+  the app code stays small and easy to fix.
+- Always keep progress separate from the app: add "Save progress file" /
+  "Load progress file" buttons (download a .json, read it back with a file
+  input) and a reminder when the last backup is older than 7 days. Browser
+  storage alone can be wiped, and a new version may not see it.
 - Ask the AI to double-check its grammar examples, or check them with a teacher
   or a native speaker.
 - Inspired by Tagesplan Deutsch: https://github.com/VedantParashar/TagesPlan-Deutsch

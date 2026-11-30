@@ -5,7 +5,20 @@ All notable changes to Tagesplan Deutsch. Versions follow `MAJOR.MINOR.PATCH`:
 - **MINOR**: new features or new content (for example new units or a new practice type)
 - **PATCH**: fixes and small improvements
 
-## [1.1.1] – 2026-11-30
+## [1.2.0] – 2026-11-30
+
+### Added
+- **"Not now" button** on every task: it leaves today's plan and comes first on your next study day. The next task moves up, and "Bring back" undoes it.
+- **Self-check list** for speaking and writing (new words, verb position, noun genders and cases, unit grammar, re-reading or listening back). Ticking all of it finishes the task even without Claude, so the browser version is no longer stuck on these tasks.
+- **Gender colours** for nouns: der blue, die red, das green, in word lists, flashcards and the word search.
+- **Slow audio** toggle in the top bar (about 0.7× speed).
+
+### Changed
+- Flashcard review now shows the English and asks for the German, **with article and plural**, and suggests Hard or Again if the gender was wrong.
+- **Reviews are capped** at a quarter of the day's time (max 40 cards), most overdue first. After a busy week, flashcards no longer push out new lessons; the rest wait until the next day.
+- PROMPT.txt: builds in turns (app + Unit 1 first, then units one or two at a time), keeps special letters (schon ≠ schön), and adds the review cap, "Not now", the self-check and progress files.
+
+ – 2026-11-30
 
 ### Fixed
 - Removed the highlight behind vocabulary words entirely. Words now show as plain bold text, easy to read in light and dark mode.

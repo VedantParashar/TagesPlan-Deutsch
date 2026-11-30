@@ -65,6 +65,10 @@ nav button[aria-current=true]{background:var(--ink);color:var(--bg)}
 .w{display:flex;align-items:center;gap:8px;padding:6px 8px;background:var(--card);border-radius:8px;border:1px solid var(--line)}
 .w b{font-weight:700}
 .w em{font-style:normal;color:var(--mute);font-size:14px}
+.g-m{color:light-dark(#1f5fbf,#7fb2ff)}.g-f{color:light-dark(#b3262e,#ff8a8f)}.g-n{color:light-dark(#2e7d32,#86d48b)}
+.legend{font-size:14px;color:var(--mute)}.legend b{font-weight:700}
+.checks{display:grid;gap:6px;margin:12px 0}.checks label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.checks input{width:20px;height:20px;margin-top:2px;flex:none}
 .spk{border:0;background:none;padding:6px;border-radius:8px;flex:none;line-height:0;min-width:36px;min-height:36px}
 .spk svg{width:20px;height:20px}
 .fc{background:var(--card);border:2px solid var(--ink);border-radius:16px;min-height:200px;display:grid;place-items:center;text-align:center;padding:24px;margin:10px 0}
@@ -132,6 +136,7 @@ textarea{min-height:120px;resize:vertical}
     <button data-view="course">Kurs</button>
   </nav>
   <span class="pill" id="sync">Loading…</span>
+  <button class="btn sm" id="rate" data-act="rate" aria-pressed="false" title="Audio speed">Audio: normal</button>
   <button class="btn sm hide" id="install">Install as Mac app</button>
 </div></header>
 
@@ -158,7 +163,7 @@ const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ds(d)};
 const mondayOf=s=>{const d=parse(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return ds(d)};
 const dow=s=>(parse(s).getDay()+6)%7;
 const today=()=>ds(new Date());
-const VERSION='1.1.1';
+const VERSION='1.2.0';
 const DAYS=['Mo','Di','Mi','Do','Fr','Sa','So'];
 const fmt=(s,o)=>parse(s).toLocaleDateString('de-DE',o||{weekday:'long',day:'numeric',month:'long'});
 const r5=n=>Math.max(5,Math.round(n/5)*5);
@@ -167,12 +172,14 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
 const gs=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';
+const deHTML=w=>{const m=/^(der|die|das)\s+(.*)$/i.exec(String(w));if(!m)return esc(w);const g={der:'m',die:'f',das:'n'}[m[1].toLowerCase()];return `<span class="g-${g}">${esc(m[1])}</span> ${esc(m[2])}`};
+const isNoun=w=>/^(der|die|das)\s/i.test(String(w));
 const spk=t=>`<button class="spk" data-act="say" data-t="${esc(t)}" aria-label="Listen">${SPK}</button>`;
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
 
 /* ---------- state ---------- */
 const LS='tagesplan-de-v1';
-const blank=()=>({v:1,schema:1,lastExport:null,updatedAt:0,studyDays:[0,1,2,3,4,5,6],weeks:{},defaultWeek:600,done:{},scores:{},cards:{},log:{},extra:{},reviewDone:{},reads:{},gen:{}});
+const blank=()=>({v:1,schema:1,lastExport:null,slow:false,deferred:{},updatedAt:0,studyDays:[0,1,2,3,4,5,6],weeks:{},defaultWeek:600,done:{},scores:{},cards:{},log:{},extra:{},reviewDone:{},reads:{},gen:{}});
 const HOOK={};let S=blank(), CUR=null, TASKS=[], view='today', open=null, A={};
 let db=null,col=null,sample=null,tts=null,dict=null,desk=null,dl=null,saving=Promise.resolve(),saveT=null;
 try{const l=JSON.parse(localStorage.getItem(LS)||'null');if(l&&l.v)S=migrate(l)}catch(e){}
@@ -220,14 +227,18 @@ const firstOpen=()=>TASKS.find(t=>!isDone(t));
 function weekMin(wk){if(S.weeks[wk]!=null)return S.weeks[wk];const ks=Object.keys(S.weeks).filter(k=>k<wk).sort();return ks.length?S.weeks[ks[ks.length-1]]:S.defaultWeek}
 function dayBudget(d){return S.studyDays.includes(dow(d))?Math.round(weekMin(mondayOf(d))/Math.max(1,S.studyDays.length)):0}
 function dueCards(d){d=d||today();return Object.entries(S.cards).filter(([,c])=>c.due<=d).map(([id])=>id)}
-function reviewMin(n){return n?Math.min(20,Math.max(5,Math.ceil(n*.35))):0}
+// Reviews never take more than a quarter of the day, so new lessons always move forward.
+function reviewCapMin(d){const b=dayBudget(d||today());return Math.max(5,Math.min(20,Math.round((b||40)*.25)))}
+function reviewCap(d){return Math.min(40,Math.floor(reviewCapMin(d)/.35))}
+function reviewMin(n,d){return n?Math.min(reviewCapMin(d),Math.max(5,Math.ceil(Math.min(n,reviewCap(d))*.35))):0}
 function todayPlan(){
   const d=today(),budget=dayBudget(d),due=dueCards(d).length,rv=S.reviewDone[d];
   const items=[];let used=0;
-  if(due||rv){const m=rv?rv:reviewMin(due);items.push({id:'review',type:'review',min:m,title:due?`Flashcard review · ${due} due`:'Flashcard review',done:!!rv&&!due});used+=m}
+  if(due||rv){const m=rv?rv:reviewMin(due,d),cap=reviewCap(d);items.push({id:'review',type:'review',min:m,title:rv?'Flashcard review':due>cap?`Flashcard review · ${cap} of ${due} due (rest tomorrow)`:`Flashcard review · ${due} due`,done:!!rv});used+=m}
   const doneToday=TASKS.filter(t=>S.done[t.id]===d);doneToday.forEach(t=>{items.push(t);used+=t.min});
   let left=budget-used,extra=S.extra[d]||0;
-  const pend=TASKS.filter(t=>!isDone(t));
+  const skip=new Set(S.deferred[d]||[]);
+  const pend=TASKS.filter(t=>!isDone(t)&&!skip.has(t.id));
   for(const t of pend){
     if(left>=t.min*.5||(budget>0&&items.filter(i=>i.unit).length===0&&!doneToday.length)){items.push(t);left-=t.min;continue}
     if(extra>0){items.push(t);extra--;continue}
@@ -263,8 +274,9 @@ const levelOf=u=>CUR.levels.find(L=>L.units.includes(u));
 
 /* ---------- audio / AI ---------- */
 async function say(text){
-  if(tts){try{await tts.speak(text,{language:'de',rate:.9});return}catch(e){}}
-  try{const s=new SpeechSynthesisUtterance(text);s.lang='de-DE';s.rate=.9;const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang));if(v)s.voice=v;speechSynthesis.cancel();speechSynthesis.speak(s)}catch(e){toast('Audio not available here')}
+  const rt=S.slow?.72:.95;
+  if(tts){try{await tts.speak(text,{language:'de',rate:rt});return}catch(e){}}
+  try{const s=new SpeechSynthesisUtterance(text);s.lang='de-DE';s.rate=S.slow?.7:.92;const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang));if(v)s.voice=v;speechSynthesis.cancel();speechSynthesis.speak(s)}catch(e){toast('Audio not available here')}
 }
 async function ask(prompt,json){if(!sample)throw {code:'none'};return json?await sample.json(prompt,{modelTier:'default'}):(await sample(prompt,{modelTier:'default'})).text}
 const aiErr=e=>e&&e.code==='rate_limited'?'Claude is busy – try again in a minute.':e&&e.code==='not_granted'?'Claude access was turned off for this page.':e&&e.code==='none'?'Claude features need the Claude app or claude.ai.':'Something went wrong – try again.';
@@ -317,12 +329,12 @@ function actHTML(t){
 }
 function vocabHTML(t,c){
   const idx=[...Array(c.vocab.length).keys()].filter(i=>t.part?i>=14:i<14);
-  if(!A.q){return `<p>Read each word out loud after the audio. Nouns: always say the article (der/die/das). Then start the practice round.</p>
-    <div class="vlist">${idx.map(i=>`<div class="w">${spk(c.vocab[i][0])}<div><b>${esc(c.vocab[i][0])}</b><br><em>${esc(c.vocab[i][1])}</em></div></div>`).join('')}</div>
+  if(!A.q){return `<p>Read each word out loud after the audio. Nouns: always say the article and plural. Then start the practice round.</p><p class="legend">Colours: <b class="g-m">der</b> masculine · <b class="g-f">die</b> feminine · <b class="g-n">das</b> neuter</p>
+    <div class="vlist">${idx.map(i=>`<div class="w">${spk(c.vocab[i][0])}<div><b>${deHTML(c.vocab[i][0])}</b><br><em>${esc(c.vocab[i][1])}</em></div></div>`).join('')}</div>
     <div class="btns"><button class="btn pri" data-act="vstart">Start practice</button></div>`}
   if(!A.q.length){return `<p class="redpen">Sehr gut – alle Wörter gelernt!</p><p>These ${idx.length} words now go into your flashcards and come back just before you'd forget them.</p><div class="btns"><button class="btn pri" data-act="vfinish">Finish</button></div>`}
   const i=A.q[0],w=c.vocab[i];
-  return `<p class="note">${A.q.length} left · do you know it?</p><div class="fc"><div><div class="front">${A.rev?esc(w[0]):esc(w[1])}</div>${A.show?`<div class="back">${A.rev?esc(w[1]):esc(w[0])}</div>`:''}</div></div>
+  return `<p class="note">${A.q.length} left · do you know it?</p><div class="fc"><div><div class="front">${A.rev?esc(w[0]):esc(w[1])}</div>${A.show?`<div class="back" style="font-weight:700;color:var(--ink)">${A.rev?esc(w[1]):deHTML(w[0])}</div>`:''}</div></div>
    <div class="btns">${spk(w[0])}${A.show?`<button class="btn" data-act="vno">Not yet</button><button class="btn pri" data-act="vyes">Got it</button>`:`<button class="btn pri" data-act="vshow">Show answer</button>`}</div>
    <p class="note">Shows English → you say the German first. Say it out loud before you reveal.</p>`;
 }
@@ -355,7 +367,16 @@ function produceHTML(t,c){const isS=t.type==='speak',task=c[t.type]||'';
    <button class="btn pri" data-act="fb" ${sample?'':'disabled'}>Get feedback from Claude</button>
    <button class="btn" data-act="model" ${sample?'':'disabled'}>Show a model answer</button></div>
    <p class="note" id="pmsg"></p>${A.fb?fbHTML(A.fb):''}${A.model?`<div class="fb"><div class="row"><b class="grow">Model answer</b>${spk(A.model)}</div><p style="white-space:pre-wrap">${esc(A.model)}</p></div>`:''}
-   <div class="btns"><button class="btn pri" data-act="done" ${A.fb||A.model?'':'disabled'}>Finish</button></div>`}
+   ${checksHTML(t,c)}
+   <div class="btns"><button class="btn pri" data-act="done" ${canFinishProduce(t,c)?'':'disabled'}>Finish</button></div>${canFinishProduce(t,c)?'':`<p class="note">${sample?'Get feedback, see the model answer, or tick every self-check to finish.':'Tick every self-check to finish.'}</p>`}`}
+function rubric(t,c){const isS=t.type==='speak',g=c.grammar?c.grammar.title:t.unit.grammarTopic;
+  return ['I used at least 3 new words from this unit.',
+   'Verb in position 2 in main clauses'+(t.level.id==='A1'?'.':' – and at the end after weil, dass, wenn, ob.'),
+   'I checked der/die/das and the case of my nouns (nominative, accusative, dative).',
+   'I practised this unit\'s grammar: '+g+'.',
+   isS?'I recorded myself (or spoke out loud) and listened back once.':'I re-read it once for spelling: capital letters for nouns, ä, ö, ü, ß.']}
+function checksHTML(t,c){const r=rubric(t,c);A.ck=A.ck||{};return `<h3 style="margin-top:14px">Self-check</h3><div class="checks">${r.map((x,i)=>`<label><input type="checkbox" data-ck="${i}" ${A.ck[i]?'checked':''}>${esc(x)}</label>`).join('')}</div>`}
+function canFinishProduce(t,c){return !!(A.fb||A.model)||rubric(t,c).every((_,i)=>A.ck&&A.ck[i])}
 function fbHTML(f){return `<div class="fb"><div class="row"><span class="redpen grow">${esc(f.score!=null?f.score+'/10 · ':'')}${esc(f.good||'')}</span></div>
   ${f.mistakes&&f.mistakes.length?`<ul>${f.mistakes.map(m=>`<li><s>${esc(m.wrong)}</s> → <b>${esc(m.right)}</b> <span class="note">${esc(m.why)}</span></li>`).join('')}</ul>`:''}
   <div class="row"><b class="grow">Corrected</b>${spk(f.corrected||'')}</div><p style="white-space:pre-wrap">${esc(f.corrected||'')}</p>
@@ -369,17 +390,18 @@ function testHTML(t,c){if(!A.test)A.test=makeTest(c,6,4);const T=A.test;
    <h3>Fill the gaps</h3>${drillsHTML(T.dr,'t')}
    <div class="btns"><button class="btn" data-act="tcheck">Check</button>${A.tscore!=null?`<span class="redpen">${A.tscore}%</span>${A.tscore>=70?'<button class="btn pri" data-act="tfinish">Pass – finish</button>':'<button class="btn" data-act="tretry">Try again</button><button class="btn red" data-act="tfinish">Finish anyway</button>'}`:''}</div>`}
 function reviewHTML(){
-  if(!A.rq){A.rq=dueCards().slice(0,80);A.rn=0}
+  if(!A.rq){A.rq=dueCards().sort((a,b)=>S.cards[a].due<S.cards[b].due?-1:1).slice(0,view==='today'?reviewCap():80);A.rn=0}
   if(!A.rq.length)return `<p class="redpen">Alles wiederholt!</p><p>No cards due. New cards appear as you learn words.</p><div class="btns"><button class="btn pri" data-act="rfinish">Finish</button></div>`;
   const id=A.rq[0],c=card(id);if(!c){A.rq.shift();delete S.cards[id];return reviewHTML()}
-  return `<p class="note">${A.rq.length} cards left</p><div class="fc"><div><div class="front">${esc(c.de)}</div>${A.show?`<div class="back">${esc(c.en)}</div>`:''}</div></div>
-   <div class="btns">${spk(c.de)}${A.show?`<button class="btn red" data-act="g" data-g="0">Again</button><button class="btn" data-act="g" data-g="1">Hard</button><button class="btn pri" data-act="g" data-g="2">Good</button><button class="btn" data-act="g" data-g="3">Easy</button>`:`<button class="btn pri" data-act="rshow">Show meaning</button>`}</div>`}
+  return `<p class="note">${A.rq.length} cards left · say the German out loud${isNoun(c.de)?' – <b>with article and plural</b>':''}</p><div class="fc"><div><div class="front" style="font-size:clamp(22px,3vw,30px)">${esc(c.en)}</div>${A.show?`<div class="back" style="font-family:Archivo;font-weight:800;font-size:clamp(24px,3.4vw,34px);color:var(--ink)">${deHTML(c.de)}</div>`:''}</div></div>
+   ${A.show&&isNoun(c.de)?'<p class="note">Wrong article or plural? Choose Hard or Again – the gender matters as much as the meaning.</p>':''}
+   <div class="btns">${A.show?spk(c.de):''}${A.show?`<button class="btn red" data-act="g" data-g="0">Again</button><button class="btn" data-act="g" data-g="1">Hard</button><button class="btn pri" data-act="g" data-g="2">Good</button><button class="btn" data-act="g" data-g="3">Easy</button>`:`<button class="btn pri" data-act="rshow">Show German</button>`}</div>`}
 
 /* ---------- progress file (kept separate from the app) ---------- */
 // Progress never lives in the app file. Old saves are upgraded here, so a new
 // version always continues where the last one stopped. Unit ids and task keys
 // must never be renamed, because progress is stored against them.
-function migrate(x){const m=Object.assign(blank(),x||{});m.schema=1;return m}
+function migrate(x){const m=Object.assign(blank(),x||{});m.schema=1;const t=today();for(const k of Object.keys(m.deferred||{}))if(k<t)delete m.deferred[k];return m}
 function readProgress(text){const o=JSON.parse(text);const st=o&&o.app==='tagesplan-deutsch'?o.state:o;if(!st||!st.v)throw 0;return {st:migrate(st),from:o.appVersion||'?',at:o.exportedAt||null}}
 async function exportProgress(){
   const fn='tagesplan-progress-'+today()+'.json';
@@ -410,13 +432,14 @@ function todayView(){
     const kinds={vocab:'Vocabulary',grammar:'Grammar',watch:'Watch',immerse:'Watch & listen',video:'Video',read:'Reading & listening',speak:'Speaking',write:'Writing',test:'Unit check',review:'Review'};
     return `<li class="${dn?'done':''}"><div class="mins">${t.min}′<small>${esc(kinds[t.type])}</small></div><div>
      <div class="row"><span class="check">${dn?'✓':''}</span><div class="grow">${t.unit?`<div class="kind">${t.level.id} · Unit ${t.level.units.indexOf(t.unit)+1}: ${esc(t.unit.title)}</div>`:''}<div class="ttl">${esc(t.title)}</div></div>
-     ${dn&&t.type!=='review'?`<button class="btn sm" data-act="undo" data-id="${t.id}">Undo</button>`:`<button class="btn sm ${isO?'':'pri'}" data-act="open" data-id="${t.id}">${isO?'Close':'Start'}</button>`}</div>
+     ${dn&&t.type!=='review'?`<button class="btn sm" data-act="undo" data-id="${t.id}">Undo</button>`:`${t.unit&&!isO?`<button class="btn sm" data-act="defer" data-id="${t.id}" title="Skip for today – it comes back on your next study day">Not now</button>`:''}<button class="btn sm ${isO?'':'pri'}" data-act="open" data-id="${t.id}">${isO?'Close':'Start'}</button>`}</div>
      ${isO?`<div class="act" id="act">${actHTML(t)}</div>`:''}</div></li>`}).join('');
   const pr=projection(),curL=pr.find(p=>p.rem);
   return `<div class="cols"><section>
    <h1>${esc(fmt(d))}</h1>
    <p class="sub">${rest?'Rest day – nothing planned. Your plan simply continues on your next study day.':`About ${P.budget} min planned today${cur?` · you're in ${cur.level.id}, Unit ${cur.level.units.indexOf(cur.unit)+1}: ${esc(cur.unit.title)}`:''}`}</p>
    ${P.items.length?`<ul class="plan">${items}</ul>`:`<div class="card empty" style="margin-top:22px"><h2>${cur?'Nothing scheduled today':'Kurs komplett!'}</h2><p>${cur?'Enjoy the day, or study anyway.':'You finished every unit through B2.'}</p></div>`}
+   ${(S.deferred[d]||[]).length?`<p class="note" style="margin-top:12px">Skipped for today: ${(S.deferred[d]||[]).map(id=>{const x=TASKS.find(k=>k.id===id);return x?esc(x.title):''}).join(' · ')}. They come first on your next study day. <button class="btn sm" data-act="undefer">Bring back</button></p>`:''}
    ${cur?`<div class="btns" style="margin-top:16px"><button class="btn" data-act="more">${rest?'Study anyway':'Have more time? Add the next task'}</button></div>`:''}
    <p class="note" style="margin-top:14px">Missed a day? Nothing piles up – unfinished tasks just move to your next study day, and the finish dates on the right adjust.</p>${backupNudge()}${A.pending&&view==='today'?pendingHTML():''}
   </section><aside class="side">
@@ -453,7 +476,7 @@ function cardsView(){
   return `<h1>Flashcards</h1><p class="sub">${ids.length} words collected · ${due} due today. Cards come back after 1, 2, 4, 8, 16… days – the better you know a word, the rarer it appears.</p>
   <div class="grid2"><div class="card">${open==='review'?reviewHTML():`<span class="big">${due}</span> due<div class="btns"><button class="btn pri" data-act="open" data-id="review" ${due?'':'disabled'}>Review now</button></div>`}</div>
   <div class="card"><div class="kind">How well you know them</div>${boxes.slice(1).map((n,i)=>`<div class="lvl"><b>${i+1}</b><div class="meter"><i style="width:${ids.length?n/ids.length*100:0}%"></i></div><span>${n}</span></div>`).join('')}<p class="note">1 = new · 8 = long-term memory</p></div></div>
-  <div class="card" style="margin-top:18px"><input type="text" id="search" placeholder="Search your words (German or English)" value="${esc(A.search||'')}" aria-label="Search words"><div class="vlist">${list.map(x=>`<div class="w">${spk(x.c.de)}<div><b>${esc(x.c.de)}</b><br><em>${esc(x.c.en)}</em></div></div>`).join('')||'<p class="note">Words appear here after your first vocabulary task.</p>'}</div></div>`;
+  <div class="card" style="margin-top:18px"><input type="text" id="search" placeholder="Search your words (German or English)" value="${esc(A.search||'')}" aria-label="Search words"><div class="vlist">${list.map(x=>`<div class="w">${spk(x.c.de)}<div><b>${deHTML(x.c.de)}</b><br><em>${esc(x.c.en)}</em></div></div>`).join('')||'<p class="note">Words appear here after your first vocabulary task.</p>'}</div></div>`;
 }
 function courseView(){
   const cur=firstOpen();
@@ -470,8 +493,9 @@ function testoutHTML(u,c){if(!A.test)A.test=makeTest(c,Math.min(10,c.vocab.lengt
   return `${T.mc.map((q,k)=>{const a=T.ans['m'+k];return `<div style="margin:10px 0"><b>${esc(c.vocab[q.i][1])}</b><div class="chips">${q.opts.map(o=>`<button class="btn sm" data-act="mc" data-k="${k}" data-o="${o}" ${a!=null?'disabled':''} style="${a!=null&&o===q.i?'border-color:var(--ok);color:var(--ok)':a===o?'border-color:var(--red);color:var(--red)':''}">${esc(c.vocab[o][0])}</button>`).join('')}</div></div>`}).join('')}
   ${drillsHTML(T.dr,'t')}<div class="btns"><button class="btn" data-act="tcheck">Check</button>${A.tscore!=null?`<span class="redpen">${A.tscore}%</span>${A.tscore>=85?`<button class="btn pri" data-act="tofinish" data-u="${u.id}">Mark unit done</button>`:'<span class="note">Below 85% – this unit is worth doing.</span>'}`:''}</div>`}
 
+function rateBtn(){const r=$('#rate');if(r){r.textContent='Audio: '+(S.slow?'slow':'normal');r.setAttribute('aria-pressed',S.slow)}}
 function render(){
-  if(!CUR)return;
+  if(!CUR)return;rateBtn();
   document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.view===view));
   const sx=scrollY;$('#app').innerHTML=view==='today'?todayView():view==='week'?weekView():view==='cards'?cardsView():courseView();scrollTo(0,sx);
 }
@@ -490,6 +514,9 @@ document.addEventListener('click',async e=>{
   case 'open':open=open===b.dataset.id?null:b.dataset.id;A={};render();if(open)setTimeout(()=>{const a=$('#act');a&&a.scrollIntoView({block:'nearest',behavior:'smooth'})},30);break;
   case 'undo':{const tk=TASKS.find(x=>x.id===b.dataset.id);if(tk&&S.done[tk.id]){if(S.done[tk.id]===today())S.log[today()]=Math.max(0,(S.log[today()]||0)-tk.min);delete S.done[tk.id];save();render()}break}
   case 'done':if(t)finish(t);break;
+  case 'defer':{const d=today();S.deferred[d]=[...(S.deferred[d]||[]),b.dataset.id];if(open===b.dataset.id){open=null;A={}}save();render();toast('Moved to your next study day');break}
+  case 'undefer':delete S.deferred[today()];save();render();break;
+  case 'rate':S.slow=!S.slow;save();rateBtn();toast(S.slow?'Slow audio on':'Normal audio speed');break;
   case 'more':S.extra[today()]=(S.extra[today()]||0)+1;save();render();break;
   case 'vstart':{const c=content(t.unit);A.q=shuffle([...Array(c.vocab.length).keys()].filter(i=>t.part?i>=14:i<14));A.first={};A.rev=true;render();break}
   case 'vshow':A.show=true;render();break;
@@ -544,7 +571,8 @@ document.addEventListener('click',async e=>{
   case 'tclose':$('#tpanel').classList.add('hide');break;
   }
 });
-document.addEventListener('change',async e=>{if(e.target.id!=='pfile')return;const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;try{A.pending=readProgress(await f.text());render()}catch(x){toast('That file is not a Tagesplan progress file')}});
+document.addEventListener('change',async e=>{if(e.target.dataset&&e.target.dataset.ck!=null){A.ck=A.ck||{};A.ck[e.target.dataset.ck]=e.target.checked;const t=curTask();if(t){const c=content(t.unit);const btn=document.querySelector('#act [data-act=done]');if(btn)btn.disabled=!canFinishProduce(t,c)}return}
+  if(e.target.id!=='pfile')return;const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;try{A.pending=readProgress(await f.text());render()}catch(x){toast('That file is not a Tagesplan progress file')}});
 document.addEventListener('input',e=>{if(e.target.id==='search'){A.search=e.target.value;const p=e.target.selectionStart;render();const s=$('#search');if(s){s.focus();s.setSelectionRange(p,p)}}if(e.target.id==='ptext')A.text=e.target.value});
 document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;const fc=$('.fc');if(!fc)return;
   if(e.key===' '){const s=document.querySelector('[data-act=rshow],[data-act=vshow]');if(s){e.preventDefault();s.click()}}
