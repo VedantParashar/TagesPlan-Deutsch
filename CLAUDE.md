@@ -4,6 +4,7 @@ Single-file German learning app. Source in `src/` (index.html + curriculum.json)
 
 ## Progress data (never break it)
 - Progress is stored against unit ids (`a1u1`…) and task keys (`v1`, `nw`, `gr`…). Never rename or reuse them. Add new units with new ids.
+- `S.done[taskId]` holds a date, `'testout'` or `'placed'` (skipped by the placement test). Retaking the test removes only `'placed'` entries.
 - If the state shape changes, bump `schema` and upgrade old data in `migrate()` in src/index.html. Old progress files must keep loading.
 
 ## Releasing a new version

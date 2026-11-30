@@ -163,7 +163,7 @@ const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ds(d)};
 const mondayOf=s=>{const d=parse(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return ds(d)};
 const dow=s=>(parse(s).getDay()+6)%7;
 const today=()=>ds(new Date());
-const VERSION='1.2.0';
+const VERSION='1.3.0';
 const DAYS=['Mo','Di','Mi','Do','Fr','Sa','So'];
 const fmt=(s,o)=>parse(s).toLocaleDateString('de-DE',o||{weekday:'long',day:'numeric',month:'long'});
 const r5=n=>Math.max(5,Math.round(n/5)*5);
@@ -218,10 +218,19 @@ function unitTasks(L,u){
     T('ts','test',20,'Unit check')];
   return t;
 }
-function build(){TASKS=[];CUR.levels.forEach(L=>L.units.forEach(u=>TASKS.push(...unitTasks(L,u))))}
+function build(){TASKS=[];let n=0;CUR.levels.forEach(L=>L.units.forEach(u=>{uIdx[u.id]=n++;TASKS.push(...unitTasks(L,u))}))}
 const content=u=>u.vocab?u:(S.gen[u.id]||null);
 const isDone=t=>!!S.done[t.id];
-const firstOpen=()=>TASKS.find(t=>!isDone(t));
+// Two tracks: word lessons (vocab) and everything else (grammar, skills).
+// They can sit at different levels after the placement test.
+const isV=t=>t.type==='vocab';
+const firstOpen=()=>TASKS.find(t=>!isDone(t)&&!isV(t))||TASKS.find(t=>!isDone(t));
+const firstVocab=()=>TASKS.find(t=>!isDone(t)&&isV(t));
+function pendingOrdered(skip){const v=[],o=[];for(const t of TASKS){if(isDone(t)||(skip&&skip.has(t.id)))continue;(isV(t)?v:o).push(t)}
+  const out=[],sh=.22;let mv=0,mo=0,i=0,j=0;
+  while(i<v.length||j<o.length){const tv=j>=o.length||(i<v.length&&mv*(1-sh)<=mo*sh);if(tv){out.push(v[i]);mv+=v[i++].min}else{out.push(o[j]);mo+=o[j++].min}}
+  return out}
+const uIdx={};
 
 /* ---------- scheduling ---------- */
 function weekMin(wk){if(S.weeks[wk]!=null)return S.weeks[wk];const ks=Object.keys(S.weeks).filter(k=>k<wk).sort();return ks.length?S.weeks[ks[ks.length-1]]:S.defaultWeek}
@@ -238,7 +247,7 @@ function todayPlan(){
   const doneToday=TASKS.filter(t=>S.done[t.id]===d);doneToday.forEach(t=>{items.push(t);used+=t.min});
   let left=budget-used,extra=S.extra[d]||0;
   const skip=new Set(S.deferred[d]||[]);
-  const pend=TASKS.filter(t=>!isDone(t)&&!skip.has(t.id));
+  const pend=pendingOrdered(skip);
   for(const t of pend){
     if(left>=t.min*.5||(budget>0&&items.filter(i=>i.unit).length===0&&!doneToday.length)){items.push(t);left-=t.min;continue}
     if(extra>0){items.push(t);extra--;continue}
@@ -247,7 +256,7 @@ function todayPlan(){
   return {items,budget,used};
 }
 function preview(days){
-  const out=[];let pend=TASKS.filter(t=>!isDone(t));const tp=todayPlan();const planned=new Set(tp.items.map(i=>i.id));pend=pend.filter(t=>!planned.has(t.id));
+  const out=[];let pend=pendingOrdered();const tp=todayPlan();const planned=new Set(tp.items.map(i=>i.id));pend=pend.filter(t=>!planned.has(t.id));
   for(let i=1;i<=days;i++){const d=addDays(today(),i),b=dayBudget(d);let left=b-(b?8:0);const list=[];
     while(pend.length&&b&&(left>=pend[0].min*.5||!list.length)){const t=pend.shift();list.push(t);left-=t.min}
     out.push({d,b,list})}
@@ -424,9 +433,58 @@ function backupNudge(){
 function pendingHTML(){const p=A.pending;if(!p)return '';
   return `<div class="fb"><b>Load this progress?</b><p class="note">From version ${esc(p.from)}${p.at?', saved '+esc(fmt(p.at.slice(0,10),{day:'numeric',month:'short',year:'numeric'})):''}: ${Object.keys(p.st.done).length} tasks done, ${Object.keys(p.st.cards).length} words. This replaces the progress currently in the app.</p><div class="btns"><button class="btn pri sm" data-act="loadgo">Replace and continue</button><button class="btn sm" data-act="loadno">Cancel</button></div></div>`}
 
+/* ---------- placement test ---------- */
+const LV=['A1','A2','B1','B2'];
+function vocabPool(L){if(L==='A1'){const out=[];CUR.levels[0].units.forEach(u=>u.vocab.forEach(w=>out.push(w)));return out}return CUR.placement.vocab[L]}
+function vocabItems(L){const pool=vocabPool(L);return shuffle(pool).slice(0,10).map(w=>({de:w[0],en:w[1],opts:shuffle([w[1],...shuffle(pool.filter(x=>x[1]!==w[1])).slice(0,3).map(x=>x[1])])}))}
+function gramItems(L){return CUR.placement.grammar.filter(g=>g.u.slice(0,2).toUpperCase()===L).map(g=>({...g,opts:shuffle(g.o)}))}
+function asStart(){A={as:{phase:'vocab',li:0,items:vocabItems('A1'),k:0,ok:0,vres:{},gres:{},miss:[]}};view='assess';open=null;render();scrollTo(0,0)}
+function asAnswer(correct){const P=A.as,it=P.items[P.k];
+  if(P.phase==='vocab'){if(correct)P.ok++}else{if(correct)P.ok++;else P.miss.push(it.u)}
+  P.k++;if(P.k<P.items.length)return;
+  const L=LV[P.li],pct=Math.round(P.ok/P.items.length*100);
+  if(P.phase==='vocab'){P.vres[L]=pct;
+    if(pct>=70&&P.li<3){P.li++;P.items=vocabItems(LV[P.li]);P.k=0;P.ok=0;return}
+    P.vocabLevel=pct>=70?'B2+':L;P.phase='gram';P.li=0;P.items=gramItems('A1');P.k=0;P.ok=0;return}
+  P.gres[L]=pct;
+  if(pct>=80&&P.li<3){P.li++;P.items=gramItems(LV[P.li]);P.k=0;P.ok=0;P.weak=(P.weak||[]).concat(P.miss);P.miss=[];return}
+  const lvlUnits=CUR.levels[P.li].units;
+  P.gramUnit=pct>=80?(P.miss[0]||lvlUnits[lvlUnits.length-1].id):(P.miss[0]||lvlUnits[0].id);
+  if(pct<80)P.weak=P.weak||[];else P.weak=(P.weak||[]).concat(P.miss.slice(1));
+  P.vocabUnit=P.vocabLevel==='B2+'?CUR.levels[3].units[0].id:CUR.levels[LV.indexOf(P.vocabLevel)].units[0].id;
+  P.phase='result'}
+function applyPlacement(vu,gu){
+  for(const id in S.done)if(S.done[id]==='placed')delete S.done[id];
+  TASKS.forEach(t=>{if(S.done[t.id])return;const st=isV(t)?vu:gu;if(uIdx[t.unit.id]<uIdx[st])S.done[t.id]='placed'});
+  S.placement={date:today(),vocab:vu,grammar:gu,vres:A.as.vres,gres:A.as.gres};save()}
+const unitName=id=>{const u=unitById(id),L=levelOf(u);return `${L.id} · Unit ${L.units.indexOf(u)+1}: ${u.title}`};
+function assessView(){const P=A.as;
+  if(!P)return `<h1>Placement test</h1><p class="sub">Find out where you really are – words and grammar are tested separately.</p><div class="btns"><button class="btn pri" data-act="asgo">Start (10–15 min)</button></div>`;
+  if(P.phase==='result'){const vU=unitById(P.vocabUnit),gU=unitById(P.gramUnit);
+    return `<h1>Your starting point</h1><p class="sub">Words and grammar now move separately. Each day mixes both.</p>
+    <div class="grid2"><div class="card"><div class="kind">Words</div><div class="big">${esc(P.vocabLevel)}</div><p>New words start at <b>${esc(unitName(P.vocabUnit))}</b>. ${P.vocabLevel==='A1'?'':'No more "hallo" and "tschüss" – those are skipped.'}</p>
+      <div>${Object.entries(P.vres).map(([l,v])=>`<div class="lvl"><b>${l}</b><div class="meter"><i style="width:${v}%"></i></div><span>${v}%</span></div>`).join('')}</div></div>
+    <div class="card"><div class="kind">Grammar &amp; skills</div><div class="big">${esc(levelOf(gU).id)}</div><p>Grammar, speaking and writing start at <b>${esc(unitName(P.gramUnit))}</b> – ${esc(gU.grammar?gU.grammar.title:gU.grammarTopic)}.</p>
+      <div>${Object.entries(P.gres).map(([l,v])=>`<div class="lvl"><b>${l}</b><div class="meter"><i style="width:${v}%"></i></div><span>${v}%</span></div>`).join('')}</div></div></div>
+    ${P.weak&&P.weak.length?`<div class="card" style="margin-top:18px"><div class="kind">Weak spots in earlier levels</div><p class="note">You passed these levels but missed these points. Revisit them any time from the Course tab.</p><ul class="plain">${[...new Set(P.weak)].map(id=>`<li>· ${esc(unitName(id))}</li>`).join('')}</ul></div>`:''}
+    ${!sample&&P.vocabLevel!=='A1'?'<p class="note" style="margin-top:14px">Word lessons above A1 are written by Claude, so they need the version inside Claude. In this browser version you can still use the grammar track and A1 words.</p>':''}
+    <div class="btns" style="margin-top:18px"><button class="btn pri" data-act="asapply">Use this plan</button><button class="btn" data-act="asgo">Take the test again</button><button class="btn" data-act="ascancel">Keep my current plan</button></div>
+    <p class="note">Skipped lessons are marked done, not deleted – undo by retaking the test, or open any unit from the Course tab. Lessons you already finished stay finished.</p>`}
+  const it=P.items[P.k],L=LV[P.li],isVoc=P.phase==='vocab';
+  return `<h1>Placement test</h1><p class="sub">${isVoc?'Part 1 of 2 · Words':'Part 2 of 2 · Grammar'} · level ${L} · question ${P.k+1} of ${P.items.length}</p>
+   <div class="meter" style="margin:14px 0"><i style="width:${P.k/P.items.length*100}%"></i></div>
+   <div class="card">${isVoc?`<p class="note">What does this mean?</p><div class="fc" style="min-height:140px"><div class="front">${deHTML(it.de)}</div></div>
+     <div class="chips">${it.opts.map((o,i)=>`<button class="btn" data-act="asans" data-ok="${o===it.en?1:0}">${esc(o)}</button>`).join('')}<button class="btn red" data-act="asans" data-ok="0">I don't know</button></div>`
+   :`<p class="note">Choose the correct option.</p><div class="fc" style="min-height:120px"><div class="front" style="font-size:clamp(20px,3vw,28px)">${esc(it.q)}</div></div>
+     <div class="chips" style="flex-direction:column;align-items:stretch">${it.opts.map(o=>`<button class="btn" style="text-align:left" data-act="asans" data-ok="${o===it.o[0]?1:0}">${esc(o)}</button>`).join('')}<button class="btn red" data-act="asans" data-ok="0">I don't know</button></div>`}</div>
+   <p class="note" style="margin-top:12px">Don't guess – "I don't know" gives you a more accurate plan. The test stops by itself when a level gets too hard.</p>
+   <div class="btns"><button class="btn sm" data-act="ascancel">Cancel test</button></div>`}
+function placementCard(){if(S.placement||Object.values(S.done).some(v=>v&&v!=='placed'))return '';
+  return `<div class="card" style="margin-top:22px;border-color:var(--red)"><b>Not a complete beginner?</b><p class="note" style="margin:4px 0 10px">Take the placement test: it checks words and grammar separately, so you can learn B1 words while your grammar starts lower – no more "hallo, tschüss".</p><button class="btn pri sm" data-act="asgo">Take the placement test</button></div>`}
+
 /* ---------- views ---------- */
 function todayView(){
-  const d=today(),P=todayPlan(),cur=firstOpen(),wk=mondayOf(d),wm=weekMin(wk),wd=weekDone(wk);
+  const d=today(),P=todayPlan(),cur=firstOpen(),curV=firstVocab(),wk=mondayOf(d),wm=weekMin(wk),wd=weekDone(wk);
   const rest=P.budget===0;
   const items=P.items.map(t=>{const dn=t.type==='review'?t.done:isDone(t),isO=open===t.id;
     const kinds={vocab:'Vocabulary',grammar:'Grammar',watch:'Watch',immerse:'Watch & listen',video:'Video',read:'Reading & listening',speak:'Speaking',write:'Writing',test:'Unit check',review:'Review'};
@@ -437,8 +495,8 @@ function todayView(){
   const pr=projection(),curL=pr.find(p=>p.rem);
   return `<div class="cols"><section>
    <h1>${esc(fmt(d))}</h1>
-   <p class="sub">${rest?'Rest day – nothing planned. Your plan simply continues on your next study day.':`About ${P.budget} min planned today${cur?` · you're in ${cur.level.id}, Unit ${cur.level.units.indexOf(cur.unit)+1}: ${esc(cur.unit.title)}`:''}`}</p>
-   ${P.items.length?`<ul class="plan">${items}</ul>`:`<div class="card empty" style="margin-top:22px"><h2>${cur?'Nothing scheduled today':'Kurs komplett!'}</h2><p>${cur?'Enjoy the day, or study anyway.':'You finished every unit through B2.'}</p></div>`}
+   <p class="sub">${rest?'Rest day – nothing planned. Your plan simply continues on your next study day.':`About ${P.budget} min planned today${cur?` · grammar: ${cur.level.id} Unit ${cur.level.units.indexOf(cur.unit)+1}`:''}${curV?` · words: ${curV.level.id} Unit ${curV.level.units.indexOf(curV.unit)+1}`:''}`}</p>
+   ${P.items.length?`${placementCard()}<ul class="plan">${items}</ul>`:`<div class="card empty" style="margin-top:22px"><h2>${cur?'Nothing scheduled today':'Kurs komplett!'}</h2><p>${cur?'Enjoy the day, or study anyway.':'You finished every unit through B2.'}</p></div>`}
    ${(S.deferred[d]||[]).length?`<p class="note" style="margin-top:12px">Skipped for today: ${(S.deferred[d]||[]).map(id=>{const x=TASKS.find(k=>k.id===id);return x?esc(x.title):''}).join(' · ')}. They come first on your next study day. <button class="btn sm" data-act="undefer">Bring back</button></p>`:''}
    ${cur?`<div class="btns" style="margin-top:16px"><button class="btn" data-act="more">${rest?'Study anyway':'Have more time? Add the next task'}</button></div>`:''}
    <p class="note" style="margin-top:14px">Missed a day? Nothing piles up – unfinished tasks just move to your next study day, and the finish dates on the right adjust.</p>${backupNudge()}${A.pending&&view==='today'?pendingHTML():''}
@@ -479,12 +537,13 @@ function cardsView(){
   <div class="card" style="margin-top:18px"><input type="text" id="search" placeholder="Search your words (German or English)" value="${esc(A.search||'')}" aria-label="Search words"><div class="vlist">${list.map(x=>`<div class="w">${spk(x.c.de)}<div><b>${deHTML(x.c.de)}</b><br><em>${esc(x.c.en)}</em></div></div>`).join('')||'<p class="note">Words appear here after your first vocabulary task.</p>'}</div></div>`;
 }
 function courseView(){
-  const cur=firstOpen();
-  return `<h1>Course map</h1><p class="sub">A1 → B2 in order. Already know a unit? Use "Test out" – score 85% and the whole unit is marked done and its words go into your flashcards.</p>
+  const cur=firstOpen(),curV=firstVocab();
+  return `<h1>Course map</h1><p class="sub">A1 → B2. Words and grammar can be at different levels. Already know a unit? Use "Test out" – score 85% and the whole unit is marked done.</p>
+  <div class="btns"><button class="btn sm" data-act="asgo">${S.placement?'Retake placement test':'Take placement test'}</button>${S.placement?`<span class="note">Last test: ${esc(fmt(S.placement.date,{day:'numeric',month:'short'}))}</span>`:''}</div>
   ${CUR.levels.map(L=>{const ts=TASKS.filter(t=>t.level===L),dn=ts.filter(isDone).length;
    return `<section style="margin-top:28px"><div class="row" style="align-items:baseline"><h2 class="grow">${esc(L.name)}</h2><span class="note">${dn}/${ts.length} tasks</span></div>
-   <div class="units">${L.units.map((u,i)=>{const ut=ts.filter(t=>t.unit===u),ud=ut.filter(isDone).length,isC=cur&&cur.unit===u,c=content(u);
-    return `<div class="unit ${isC?'cur':''}"><div><b>Unit ${i+1}: ${esc(u.title)}</b> ${isC?'<span class="tag">you are here</span>':''}<br><span class="note">${esc(u.topic)} · ${esc(u.grammar?u.grammar.title:u.grammarTopic)}</span>
+   <div class="units">${L.units.map((u,i)=>{const ut=ts.filter(t=>t.unit===u),ud=ut.filter(isDone).length,isC=cur&&cur.unit===u,isW=curV&&curV.unit===u,c=content(u);
+    return `<div class="unit ${isC||isW?'cur':''}"><div><b>Unit ${i+1}: ${esc(u.title)}</b> ${isC?'<span class="tag">grammar here</span>':''} ${isW?'<span class="tag">words here</span>':''}<br><span class="note">${esc(u.topic)} · ${esc(u.grammar?u.grammar.title:u.grammarTopic)}</span>
      ${open==='to:'+u.id?`<div class="act">${c?testoutHTML(u,c):needGen({unit:u})}</div>`:''}</div>
      <div class="meter"><i style="width:${ud/ut.length*100}%"></i></div>
      <div>${ud===ut.length?'<span class="note">done</span>':`<button class="btn sm" data-act="testout" data-u="${u.id}">${open==='to:'+u.id?'Close':'Test out'}</button>`}</div></div>`}).join('')}</div></section>`}).join('')}`;
@@ -497,7 +556,7 @@ function rateBtn(){const r=$('#rate');if(r){r.textContent='Audio: '+(S.slow?'slo
 function render(){
   if(!CUR)return;rateBtn();
   document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.view===view));
-  const sx=scrollY;$('#app').innerHTML=view==='today'?todayView():view==='week'?weekView():view==='cards'?cardsView():courseView();scrollTo(0,sx);
+  const sx=scrollY;$('#app').innerHTML=view==='today'?todayView():view==='week'?weekView():view==='cards'?cardsView():view==='assess'?assessView():courseView();scrollTo(0,sx);
 }
 function rerenderAct(){render()}
 
@@ -517,6 +576,10 @@ document.addEventListener('click',async e=>{
   case 'defer':{const d=today();S.deferred[d]=[...(S.deferred[d]||[]),b.dataset.id];if(open===b.dataset.id){open=null;A={}}save();render();toast('Moved to your next study day');break}
   case 'undefer':delete S.deferred[today()];save();render();break;
   case 'rate':S.slow=!S.slow;save();rateBtn();toast(S.slow?'Slow audio on':'Normal audio speed');break;
+  case 'asgo':asStart();break;
+  case 'asans':asAnswer(b.dataset.ok==='1');render();scrollTo(0,0);break;
+  case 'asapply':applyPlacement(A.as.vocabUnit,A.as.gramUnit);A={};view='today';render();scrollTo(0,0);toast('Plan updated');break;
+  case 'ascancel':A={};view='today';render();break;
   case 'more':S.extra[today()]=(S.extra[today()]||0)+1;save();render();break;
   case 'vstart':{const c=content(t.unit);A.q=shuffle([...Array(c.vocab.length).keys()].filter(i=>t.part?i>=14:i<14));A.first={};A.rev=true;render();break}
   case 'vshow':A.show=true;render();break;

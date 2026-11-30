@@ -5,7 +5,21 @@ All notable changes to Tagesplan Deutsch. Versions follow `MAJOR.MINOR.PATCH`:
 - **MINOR**: new features or new content (for example new units or a new practice type)
 - **PATCH**: fixes and small improvements
 
-## [1.2.0] – 2026-11-30
+## [1.3.0] – 2026-11-30
+
+### Added
+- **Placement test** (10–15 min) that checks **words and grammar separately**. Each level stops by itself when it gets too hard, and an "I don't know" option keeps guessing out of the result.
+  - Words: 10 per level, A1 → B2. Pass with 70% to move up.
+  - Grammar: one question per key grammar point, A1 → B2, so the result points to an exact unit (for example A2 Unit 3, two-way prepositions). Pass with 80% to move up.
+  - Shows "weak spots": grammar points you missed in levels you otherwise passed.
+- **Two learning tracks.** Word lessons and grammar/skills lessons can be at different levels, for example B1 words with A2 grammar. Each day mixes both (about a quarter words).
+- Today shows both positions ("grammar: A2 Unit 3 · words: B1 Unit 1"); the Course map marks "grammar here" and "words here".
+- First-run card on Today for people who aren't beginners; "Take / Retake placement test" in the Course tab.
+
+### Notes
+- Lessons skipped by the test are marked as placed, not deleted. Retaking the test resets only those, and lessons you really finished stay finished.
+
+ – 2026-11-30
 
 ### Added
 - **"Not now" button** on every task: it leaves today's plan and comes first on your next study day. The next task moves up, and "Bring back" undoes it.

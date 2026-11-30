@@ -14,7 +14,8 @@
 - **Flashcards that come back on a schedule.** Each word returns after 1, 2, 4, 8, 16… days, so you see it again just before you'd forget it. You recall the German **with article and plural**, nouns are colour-coded by gender, and every word has audio (with a slow mode).
 - **Real resources:** DW *Nicos Weg* episodes, Easy German, Learn German with Anja, Goethe word lists and practice tests, nachrichtenleicht.
 - **AI tutor** (inside Claude): corrects your speaking and writing, shows how a native would say it, writes reading texts at your level, and answers questions.
-- **Test out** of units you already know.
+- **Placement test for the "stuck in the middle" learner.** Words and grammar are tested separately, so you can learn B1 words while grammar starts at A2. No more starting from "hallo".
+- **Test out** of single units you already know.
 
 | Week planner | Grammar + drills | Dark mode |
 |---|---|---|

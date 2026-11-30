@@ -1,135 +1,3216 @@
 {
 "resources": {
-  "nicos": "https://learngerman.dw.com/en/nicos-weg/c-36519687",
-  "goetheA1Words": "https://www.goethe.de/pro/relaunch/prf/ca/A1_SD1_Wortliste_02.pdf",
-  "goetheA1Practice": "https://www.goethe.de/pro/relaunch/prf/materialien/A1_sd1/sd_1_uebungssatz01.pdf",
-  "goetheA1Glossary": "https://lernen.goethe.de/deutschonline/A1/PDF/EN/A1_deutschonline_course_vocabulary_1-18.pdf",
-  "easyGerman": "https://www.easygerman.org",
-  "easyGermanPodcast": "https://easygerman.org/podcast",
-  "nachrichtenleicht": "https://www.nachrichtenleicht.de",
-  "tagesschauEinfach": "https://www.tagesschau.de/einfache-sprache"
+"nicos": "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+"goetheA1Words": "https://www.goethe.de/pro/relaunch/prf/ca/A1_SD1_Wortliste_02.pdf",
+"goetheA1Practice": "https://www.goethe.de/pro/relaunch/prf/materialien/A1_sd1/sd_1_uebungssatz01.pdf",
+"goetheA1Glossary": "https://lernen.goethe.de/deutschonline/A1/PDF/EN/A1_deutschonline_course_vocabulary_1-18.pdf",
+"easyGerman": "https://www.easygerman.org",
+"easyGermanPodcast": "https://easygerman.org/podcast",
+"nachrichtenleicht": "https://www.nachrichtenleicht.de",
+"tagesschauEinfach": "https://www.tagesschau.de/einfache-sprache"
 },
 "levels": [
-{"id":"A1","name":"A1 · Foundations","units":[
-{"id":"a1u1","title":"Hallo! Ich bin …","topic":"Greetings, introducing yourself, the verb sein","nicos":[1,6],
- "videos":["Super Easy German introduce yourself","Learn German with Anja verb sein"],
- "grammar":{"title":"sein (to be) + personal pronouns","text":"German verbs change their ending for each person. 'sein' is irregular, so learn it by heart:\n- ich bin · du bist · er/sie/es ist\n- wir sind · ihr seid · sie/Sie sind\n'Sie' with a capital S is the polite 'you' (strangers, officials, your boss). 'du' is for friends, family, kids and colleagues who offer it.\nQuestions with a W-word put the verb in 2nd place: Wie heißt du? Woher kommst du? Wer ist das?","examples":[["Ich bin Lea.","I am Lea."],["Wie geht es Ihnen?","How are you? (polite)"],["Wir sind Studenten.","We are students."]]},
- "drills":[["Ich ___ Anna.","bin","sein"],["Du ___ aus Berlin.","bist","sein"],["Er ___ Student.","ist","sein"],["Wir ___ Freunde.","sind","sein"],["Ihr ___ sehr nett.","seid","sein"],["___ Sie Herr Müller?","Sind","sein"],["___ heißt du? – Ich heiße Tom.","Wie","question word"],["___ ist das? – Das ist Maria.","Wer","question word"]],
- "vocab":[["hallo","hello"],["guten Morgen","good morning"],["guten Tag","good day / hello"],["guten Abend","good evening"],["tschüss","bye"],["auf Wiedersehen","goodbye (polite)"],["danke","thank you"],["bitte","please / you're welcome"],["ja","yes"],["nein","no"],["Wie heißt du?","What's your name?"],["Ich heiße …","My name is …"],["Wie geht's?","How's it going?"],["gut","good"],["sehr","very"],["nicht so gut","not so good"],["der Name, -n","name"],["der Vorname, -n","first name"],["der Nachname, -n","surname"],["die Frau, -en","woman / Mrs."],["der Herr, -en","Mr. / gentleman"],["Entschuldigung!","Excuse me! / Sorry!"],["Freut mich.","Nice to meet you."],["ich bin","I am"],["du bist","you are (informal)"],["Sie","you (polite)"],["woher","where from"],["wer","who"]],
- "speak":"Introduce yourself in 4–5 sentences: your name, how you are, where you come from, and say goodbye.",
- "write":"Write a short message to a new neighbour: greet them, say your name and where you're from, and say goodbye."},
-{"id":"a1u2","title":"Woher kommst du?","topic":"Countries, languages, regular verbs in the present","nicos":[7,12],
- "videos":["Super Easy German where are you from","Learn German with Anja present tense regular verbs"],
- "grammar":{"title":"Regular verbs in the present tense","text":"Take the infinitive (wohnen), remove -en (wohn-), add the ending:\n- ich wohne · du wohnst · er/sie/es wohnt\n- wir wohnen · ihr wohnt · sie/Sie wohnen\nIf the stem ends in -t or -d, add an extra -e: du arbeitest, er arbeitet.\n'sprechen' changes its vowel for du and er/sie/es: du sprichst, er spricht.\nIn a normal sentence the verb is always in position 2: Ich lerne Deutsch. / Heute lerne ich Deutsch.","examples":[["Ich wohne in Köln.","I live in Cologne."],["Woher kommst du?","Where are you from?"],["Sie spricht Englisch und Deutsch.","She speaks English and German."]]},
- "drills":[["Ich ___ in Hamburg. (wohnen)","wohne","ich → -e"],["Du ___ aus Spanien. (kommen)","kommst","du → -st"],["Sie (she) ___ Deutsch. (lernen)","lernt","er/sie → -t"],["Wir ___ in Köln. (studieren)","studieren","wir → -en"],["Ihr ___ viel. (arbeiten)","arbeitet","stem ends in -t"],["Er ___ bei Siemens. (arbeiten)","arbeitet","stem ends in -t"],["Woher ___ du?","kommst","kommen"],["Du ___ gut Deutsch. (sprechen)","sprichst","e → i"]],
- "vocab":[["kommen","to come"],["wohnen","to live (reside)"],["sprechen","to speak"],["lernen","to learn"],["arbeiten","to work"],["studieren","to study (at uni)"],["heißen","to be called"],["das Land, ¨-er","country"],["die Stadt, ¨-e","city"],["die Sprache, -n","language"],["Deutschland","Germany"],["Österreich","Austria"],["die Schweiz","Switzerland"],["die Türkei","Turkey"],["Englisch","English (language)"],["Deutsch","German (language)"],["aus","from"],["in","in"],["wo","where"],["die Adresse, -n","address"],["die Straße, -n","street"],["die Telefonnummer, -n","phone number"],["die E-Mail, -s","email"],["der Student, -en / die Studentin, -nen","student"],["die Universität, -en","university"],["ein bisschen","a little"],["auch","also"],["aber","but"]],
- "speak":"Say where you come from, where you live now, which languages you speak and what you study.",
- "write":"Fill in an imaginary language-course form in full sentences: name, country, city, address, languages."},
-{"id":"a1u3","title":"Meine Familie","topic":"Family, numbers up to 100, haben, mein/dein","nicos":[13,18],
- "videos":["Super Easy German family vocabulary","Learn German with Anja numbers 1-100"],
- "grammar":{"title":"haben + possessive mein / dein","text":"haben (to have) is irregular for du and er/sie/es:\n- ich habe · du hast · er/sie/es hat\n- wir haben · ihr habt · sie/Sie haben\nPossessives follow the gender of the thing owned: mein Vater (der), meine Mutter (die), mein Kind (das), meine Eltern (plural). Same for dein / deine.\nNumbers 21–99 are said 'backwards': 24 = vierundzwanzig (four-and-twenty).","examples":[["Ich habe eine Schwester.","I have a sister."],["Das ist meine Mutter.","This is my mother."],["Mein Opa ist achtzig.","My grandpa is eighty."]]},
- "drills":[["Ich ___ zwei Brüder.","habe","haben"],["___ du Geschwister?","Hast","haben"],["Er ___ eine Tochter.","hat","haben"],["Das ist ___ Mutter. (my)","meine","die Mutter"],["Das ist ___ Vater. (my)","mein","der Vater"],["Ist das ___ Schwester? (your, du)","deine","die Schwester"],["Wir ___ ein Kind.","haben","haben"],["34 in words:","vierunddreißig","four-and-thirty"]],
- "vocab":[["die Familie, -n","family"],["die Mutter, ¨","mother"],["der Vater, ¨","father"],["die Eltern (pl.)","parents"],["der Bruder, ¨","brother"],["die Schwester, -n","sister"],["die Geschwister (pl.)","siblings"],["der Sohn, ¨-e","son"],["die Tochter, ¨","daughter"],["das Kind, -er","child"],["die Oma, -s","grandma"],["der Opa, -s","grandpa"],["der Mann, ¨-er","man / husband"],["die Frau, -en","woman / wife"],["verheiratet","married"],["ledig","single"],["alt","old"],["Wie alt bist du?","How old are you?"],["das Jahr, -e","year"],["zwanzig","twenty"],["dreißig","thirty"],["vierzig","forty"],["fünfzig","fifty"],["hundert","hundred"],["einundzwanzig","twenty-one"],["haben","to have"],["der Freund, -e","friend / boyfriend"],["die Freundin, -nen","friend / girlfriend"]],
- "speak":"Describe your family: who they are, how old they are and where they live.",
- "write":"Write 5–6 sentences about a family photo: who is in it and one detail about each person."},
-{"id":"a1u4","title":"Essen und Trinken","topic":"Food & drink, der/die/das, ein/kein, möchten","nicos":[19,24],
- "videos":["Super Easy German food vocabulary","Learn German with Anja der die das articles"],
- "grammar":{"title":"Articles der/die/das, ein/eine, kein + möchten","text":"Every noun has a gender: der (masculine), die (feminine), das (neuter). Always learn nouns WITH their article.\n- definite: der Käse · die Milch · das Brot · die Äpfel (plural)\n- indefinite: ein Käse · eine Milch · ein Brot · (no plural)\n- negative: kein Käse · keine Milch · kein Brot · keine Äpfel\n'möchten' (would like) is the polite way to order: ich möchte · du möchtest · er/sie möchte · wir möchten · ihr möchtet · sie möchten.\n'essen' changes vowel: du isst, er isst.","examples":[["Ich möchte einen Kaffee, bitte.","I'd like a coffee, please."],["Das ist kein Tee.","That's not tea."],["Isst du gern Fisch?","Do you like eating fish?"]]},
- "drills":[["___ Käse (der / die / das)","der","masculine"],["___ Milch (der / die / das)","die","feminine"],["___ Brot (der / die / das)","das","neuter"],["Das ist ___ Banane. (a)","eine","die Banane"],["Das ist ___ Ei. (a)","ein","das Ei"],["Das ist ___ Tee, das ist Kaffee. (not a)","kein","der Tee"],["Was ___ du trinken? (möchten)","möchtest","du"],["Er ___ gern Fisch. (essen)","isst","e → i"]],
- "vocab":[["das Brot, -e","bread"],["das Brötchen, -","bread roll"],["der Käse","cheese"],["die Wurst, ¨-e","sausage / cold cuts"],["das Ei, -er","egg"],["der Apfel, ¨","apple"],["die Banane, -n","banana"],["die Kartoffel, -n","potato"],["das Fleisch","meat"],["der Fisch, -e","fish"],["das Gemüse","vegetables"],["das Obst","fruit"],["der Reis","rice"],["die Nudeln (pl.)","pasta / noodles"],["die Milch","milk"],["das Wasser","water"],["der Kaffee","coffee"],["der Tee","tea"],["der Saft, ¨-e","juice"],["das Bier, -e","beer"],["das Frühstück","breakfast"],["das Mittagessen","lunch"],["das Abendessen","dinner"],["essen","to eat"],["trinken","to drink"],["möchten","would like"],["lecker","tasty"],["Hunger haben","to be hungry"]],
- "speak":"You're in a café. Order breakfast and a drink, ask what something is, and say what you don't want.",
- "write":"Write what you usually eat for breakfast, lunch and dinner, and what you never eat."},
-{"id":"a1u5","title":"Einkaufen","topic":"Shopping, prices, the accusative case","nicos":[25,30],
- "videos":["Super Easy German supermarket shopping","Learn German with Anja accusative case"],
- "grammar":{"title":"The accusative (direct object)","text":"The thing you buy, need, have or take is the direct object → accusative. Only masculine words change:\n- der → den · ein → einen · kein → keinen\n- die, das and plural stay the same.\nIch kaufe den Käse / einen Apfel / keinen Kaffee.\n'nehmen' (to take) is irregular: ich nehme · du nimmst · er nimmt.\nUseful: Was kostet …? / Wie viel kostet das? – Das kostet 2,50 € (zwei Euro fünfzig).","examples":[["Ich brauche einen Apfel.","I need an apple."],["Wir nehmen das Brot.","We'll take the bread."],["Hast du keinen Hunger?","Aren't you hungry?"]]},
- "drills":[["Ich kaufe ___ Apfel. (a)","einen","der Apfel"],["Wir brauchen ___ Milch. (the)","die","die Milch"],["Ich nehme ___ Brot. (the)","das","das Brot"],["Hast du ___ Käse? (the)","den","der Käse"],["Ich habe ___ Tüte. (no)","keine","die Tüte"],["Er ___ zwei Kilo Äpfel. (nehmen)","nimmt","e → i"],["Was ___ das? – 3 Euro.","kostet","kosten"],["Ich brauche ___ Kaffee. (no)","keinen","der Kaffee"]],
- "vocab":[["kaufen","to buy"],["kosten","to cost"],["brauchen","to need"],["nehmen","to take"],["der Euro, -s","euro"],["der Cent, -s","cent"],["der Preis, -e","price"],["teuer","expensive"],["billig","cheap"],["das Geschäft, -e","shop"],["der Supermarkt, ¨-e","supermarket"],["die Bäckerei, -en","bakery"],["der Markt, ¨-e","market"],["die Kasse, -n","checkout / till"],["bezahlen","to pay"],["bar","in cash"],["mit Karte","by card"],["die Tüte, -n","(shopping) bag"],["das Kilo, -s","kilo"],["das Gramm","gram"],["die Flasche, -n","bottle"],["die Packung, -en","pack / package"],["das Stück, -e","piece"],["Was kostet …?","How much is …?"],["Wie viel?","How much?"],["Sonst noch etwas?","Anything else?"],["Das macht … Euro.","That comes to … euros."],["die Quittung, -en","receipt"]],
- "speak":"Role-play at a market stall: ask for three items, ask prices, and pay by card.",
- "write":"Write a shopping list in full sentences: what you need, how much, and what you don't need."},
-{"id":"a1u6","title":"Meine Wohnung","topic":"Home, furniture, adjectives, nicht vs. kein, es gibt","nicos":[31,36],
- "videos":["Super Easy German apartment tour","Learn German with Anja nicht or kein"],
- "grammar":{"title":"nicht vs. kein + es gibt","text":"kein negates a noun that would have ein or no article: Ich habe kein Sofa. Das ist keine Küche.\nnicht negates everything else — verbs, adjectives, names, nouns with der/die/das: Die Wohnung ist nicht groß. Ich wohne nicht in Berlin.\n'es gibt' (there is / there are) is followed by the accusative: Es gibt einen Balkon. Es gibt keinen Aufzug.\nAdjectives after sein don't change: Das Zimmer ist hell. Die Zimmer sind hell.","examples":[["Die Küche ist nicht groß.","The kitchen isn't big."],["Es gibt einen Balkon.","There is a balcony."],["Wir haben keinen Tisch.","We don't have a table."]]},
- "drills":[["Die Wohnung ist ___ groß. (not)","nicht","adjective"],["Das ist ___ Balkon. (not a)","kein","der Balkon"],["Ich habe ___ Sofa. (no)","kein","das Sofa"],["Es gibt ___ Tisch. (a)","einen","der Tisch, accusative"],["Das Zimmer ist ___ hell. (not)","nicht","adjective"],["Wir haben ___ Küche. (no)","keine","die Küche"],["Es ___ zwei Zimmer.","gibt","es gibt"],["Das Bad ist klein, nicht ___.","groß","opposite"]],
- "vocab":[["die Wohnung, -en","flat / apartment"],["das Haus, ¨-er","house"],["das Zimmer, -","room"],["die Küche, -n","kitchen"],["das Bad, ¨-er","bathroom"],["das Schlafzimmer, -","bedroom"],["das Wohnzimmer, -","living room"],["der Balkon, -e","balcony"],["der Tisch, -e","table"],["der Stuhl, ¨-e","chair"],["das Bett, -en","bed"],["der Schrank, ¨-e","cupboard / wardrobe"],["das Sofa, -s","sofa"],["die Lampe, -n","lamp"],["das Fenster, -","window"],["die Tür, -en","door"],["die Miete, -n","rent"],["groß","big"],["klein","small"],["hell","bright"],["dunkel","dark"],["neu","new"],["schön","beautiful / nice"],["ruhig","quiet"],["laut","loud"],["es gibt","there is / are"],["mieten","to rent"],["der Nachbar, -n","neighbour"]],
- "speak":"Describe your flat or room: how many rooms, what's in them, what you like and what's missing.",
- "write":"Write a short ad for a WG room: size, furniture, rent, and what there isn't."},
-{"id":"a1u7","title":"Mein Tag","topic":"Time, daily routine, separable verbs, word order","nicos":[37,44],
- "videos":["Super Easy German daily routine","Learn German with Anja separable verbs","Learn German with Anja telling the time"],
- "grammar":{"title":"Separable verbs + verb in position 2","text":"Many verbs have a prefix that jumps to the END of the sentence: aufstehen → Ich stehe um 7 Uhr auf. anrufen → Er ruft seine Mutter an.\nThe conjugated verb always stays in position 2, even when you start with a time: Um 7 Uhr stehe ich auf. Am Abend sehe ich fern.\nTelling time: 8:30 = halb neun (half to nine!), 8:15 = Viertel nach acht, 8:45 = Viertel vor neun. 'um' = at: um 9 Uhr.","examples":[["Ich stehe um sechs Uhr auf.","I get up at six."],["Am Samstag kaufe ich ein.","On Saturday I go shopping."],["Der Kurs fängt um halb zehn an.","The course starts at 9:30."]]},
- "drills":[["Ich stehe um sieben Uhr ___.","auf","aufstehen"],["Er ___ seine Mutter an. (anrufen)","ruft","anrufen"],["Der Kurs fängt um neun Uhr ___.","an","anfangen"],["Am Abend ___ wir fern.","sehen","fernsehen"],["Um acht Uhr ___ ich. (frühstücken)","frühstücke","position 2"],["8:30 = halb ___","neun","half TO the next hour"],["Wann ___ du auf?","stehst","aufstehen"],["Am Samstag ___ ich ein. (einkaufen)","kaufe","einkaufen"]],
- "vocab":[["aufstehen","to get up"],["frühstücken","to have breakfast"],["anfangen","to begin"],["einkaufen","to go shopping"],["anrufen","to call (phone)"],["fernsehen","to watch TV"],["aufräumen","to tidy up"],["schlafen","to sleep"],["die Uhr, -en","clock / o'clock"],["Wie spät ist es?","What time is it?"],["um","at (time)"],["halb","half"],["Viertel nach","quarter past"],["Viertel vor","quarter to"],["der Morgen","morning"],["der Vormittag","late morning"],["der Mittag","noon"],["der Nachmittag","afternoon"],["der Abend","evening"],["die Nacht, ¨-e","night"],["Montag","Monday"],["Dienstag","Tuesday"],["Mittwoch","Wednesday"],["Donnerstag","Thursday"],["Freitag","Friday"],["Samstag","Saturday"],["Sonntag","Sunday"],["das Wochenende, -n","weekend"]],
- "speak":"Describe a normal weekday from waking up to going to bed, with times.",
- "write":"Write your plan for next week: one thing per day, with times (use at least 3 separable verbs)."},
-{"id":"a1u8","title":"Freizeit und Hobbys","topic":"Hobbies, gern/lieber, können, wollen","nicos":[45,50],
- "videos":["Super Easy German hobbies","Learn German with Anja modal verbs können wollen"],
- "grammar":{"title":"Modal verbs können & wollen + gern / lieber / am liebsten","text":"Modal verbs take a second verb in the infinitive at the END:\n- können: ich kann · du kannst · er kann · wir können · ihr könnt · sie können\n- wollen: ich will · du willst · er will · wir wollen · ihr wollt · sie wollen\nIch kann gut schwimmen. Wir wollen ins Kino gehen.\nLikes: Ich spiele gern Fußball (I like…). Ich lese lieber (I prefer…). Am liebsten koche ich (most of all…).","examples":[["Kannst du Gitarre spielen?","Can you play guitar?"],["Ich will am Wochenende wandern.","I want to go hiking at the weekend."],["Am liebsten höre ich Musik.","Most of all I like listening to music."]]},
- "drills":[["Ich ___ gut schwimmen. (können)","kann","können"],["___ du Gitarre spielen? (können)","Kannst","können"],["Er ___ ins Kino gehen. (wollen)","will","wollen"],["Wir ___ am Wochenende wandern. (wollen)","wollen","wollen"],["Ich spiele ___ Fußball. (I like it)","gern","gern"],["Ich lese gern, aber ich koche ___. (prefer)","lieber","comparative of gern"],["Kannst du morgen ___? (kommen)","kommen","infinitive at the end"],["Ihr ___ gut tanzen. (können)","könnt","ihr"]],
- "vocab":[["das Hobby, -s","hobby"],["die Freizeit","free time"],["spielen","to play"],["schwimmen","to swim"],["lesen","to read"],["kochen","to cook"],["tanzen","to dance"],["singen","to sing"],["reisen","to travel"],["wandern","to hike"],["Musik hören","to listen to music"],["ins Kino gehen","to go to the cinema"],["Sport machen","to do sport"],["das Fitnessstudio, -s","gym"],["Rad fahren","to cycle"],["gern","gladly / like to"],["lieber","rather / prefer"],["am liebsten","most of all"],["oft","often"],["manchmal","sometimes"],["nie","never"],["immer","always"],["können","can"],["wollen","to want"],["Lust haben","to feel like (doing)"],["treffen","to meet"],["zusammen","together"],["der Verein, -e","club"]],
- "speak":"Talk about what you do in your free time, what you can do well, and invite a friend to do something on Saturday.",
- "write":"Write a message to a friend suggesting a weekend activity; say what you can and can't do."},
-{"id":"a1u9","title":"Arbeit und Beruf","topic":"Jobs, workplace, müssen, dürfen, bei/mit","nicos":[51,58],
- "videos":["Super Easy German jobs professions","Learn German with Anja müssen dürfen"],
- "grammar":{"title":"müssen & dürfen + bei / mit (dative)","text":"- müssen (must): ich muss · du musst · er muss · wir müssen · ihr müsst · sie müssen\n- dürfen (may / be allowed): ich darf · du darfst · er darf · wir dürfen · ihr dürft · sie dürfen\n'nicht dürfen' = must not: Hier darf man nicht rauchen.\nFemale job titles usually add -in: Lehrer → Lehrerin, Arzt → Ärztin.\nbei and mit always take the dative: bei der Firma, mit dem Chef. bei + dem = beim, zu + dem = zum.","examples":[["Ich muss heute arbeiten.","I have to work today."],["Darf ich kurz Pause machen?","May I take a short break?"],["Sie arbeitet bei einer Bank.","She works at a bank."]]},
- "drills":[["Ich ___ heute arbeiten. (müssen)","muss","müssen"],["Du ___ hier nicht rauchen. (dürfen)","darfst","dürfen"],["Sie ist Lehrer___.","in","female ending"],["Er arbeitet ___ Siemens.","bei","at a company"],["Ich fahre ___ dem Bus zur Arbeit.","mit","with"],["Wir ___ um acht im Büro sein. (müssen)","müssen","wir"],["___ ich das Fenster öffnen? (dürfen)","Darf","dürfen"],["Er geht zum Arzt. zum = zu + ___","dem","contraction"]],
- "vocab":[["der Beruf, -e","profession"],["die Arbeit","work"],["der Job, -s","job"],["die Firma, Firmen","company"],["der Chef, -s / die Chefin, -nen","boss"],["der Kollege, -n / die Kollegin, -nen","colleague"],["der Lehrer, - / die Lehrerin, -nen","teacher"],["der Arzt, ¨-e / die Ärztin, -nen","doctor"],["der Verkäufer, - / die Verkäuferin, -nen","sales assistant"],["der Kellner, - / die Kellnerin, -nen","waiter / waitress"],["der Ingenieur, -e","engineer"],["der Koch, ¨-e / die Köchin, -nen","cook"],["das Büro, -s","office"],["der Termin, -e","appointment"],["die Pause, -n","break"],["der Feierabend","end of the working day"],["verdienen","to earn"],["müssen","must / have to"],["dürfen","may / be allowed to"],["die Stelle, -n","position / job"],["Vollzeit","full-time"],["Teilzeit","part-time"],["der Kunde, -n / die Kundin, -nen","customer"],["die Schicht, -en","shift"],["der Praktikant, -en","intern"],["das Praktikum, Praktika","internship"],["der Lebenslauf, ¨-e","CV"],["die Bewerbung, -en","application"]],
- "speak":"Describe a job you have or want: where, when, what you have to do, and what you're not allowed to do.",
- "write":"Write a short email to a boss asking if you may swap a shift (use müssen and dürfen)."},
-{"id":"a1u10","title":"In der Stadt","topic":"Directions, transport, imperative, dative with places","nicos":[59,64],
- "videos":["Super Easy German asking for directions","Learn German with Anja imperative"],
- "grammar":{"title":"Imperative + where? (dative)","text":"Imperative (giving instructions):\n- Sie: Gehen Sie geradeaus! (verb + Sie)\n- du: Geh links! / Nimm den Bus! (stem, no -st, no du)\n- ihr: Geht rechts!\nWo? (where) → dative: in dem = im (im Park), in der (in der Stadt), an dem = am (am Bahnhof).\nWohin? with zu → dative too: zu dem = zum Bahnhof, zu der = zur Post.","examples":[["Gehen Sie die zweite Straße links.","Take the second street on the left."],["Wie komme ich zum Bahnhof?","How do I get to the station?"],["Steig am Rathaus aus!","Get off at the town hall!"]]},
- "drills":[["___ Sie geradeaus! (gehen)","Gehen","Sie-imperative"],["___ links! (du, gehen)","Geh","du-imperative"],["Ich bin ___ Bahnhof. (in dem)","im","contraction"],["Wir warten an ___ Haltestelle.","der","die Haltestelle, dative"],["Wie komme ich ___ Post? (zu der)","zur","contraction"],["Wie komme ich ___ Bahnhof? (zu dem)","zum","contraction"],["Du ___ in Köln um. (umsteigen)","steigst","separable"],["Fahr ___ Bus! (with the)","mit dem","der Bus, dative"]],
- "vocab":[["der Bahnhof, ¨-e","train station"],["die Haltestelle, -n","stop (bus/tram)"],["der Bus, -se","bus"],["die U-Bahn, -en","underground"],["die S-Bahn, -en","suburban train"],["der Zug, ¨-e","train"],["die Fahrkarte, -n","ticket"],["die Post","post office"],["die Bank, -en","bank"],["die Apotheke, -n","pharmacy"],["das Krankenhaus, ¨-er","hospital"],["das Rathaus, ¨-er","town hall"],["die Kirche, -n","church"],["der Park, -s","park"],["die Ampel, -n","traffic light"],["die Kreuzung, -en","crossroads"],["links","left"],["rechts","right"],["geradeaus","straight ahead"],["weit","far"],["nah","near"],["fahren","to drive / go (by vehicle)"],["gehen","to go / walk"],["zu Fuß","on foot"],["aussteigen","to get off"],["umsteigen","to change (trains)"],["die Verspätung, -en","delay"],["das Gleis, -e","platform / track"]],
- "speak":"Explain the way from your home to the nearest supermarket or station.",
- "write":"Write directions for a friend visiting you: which train, where to change, and the walk at the end."},
-{"id":"a1u11","title":"Körper und Gesundheit","topic":"Body, at the doctor's, tut weh, formal imperative","nicos":[65,70],
- "videos":["Super Easy German at the doctor","Learn German with Anja body parts"],
- "grammar":{"title":"… tut / tun weh + plurals + polite instructions","text":"Something hurts: Mein Kopf tut weh. (one thing) / Meine Füße tun weh. (plural)\nOr: Ich habe Kopfschmerzen / Bauchschmerzen / Rückenschmerzen.\nThe doctor uses the Sie-imperative: Bleiben Sie im Bett! Trinken Sie viel Tee! Nehmen Sie die Tabletten!\nPlurals to learn: das Auge → die Augen, der Zahn → die Zähne, der Fuß → die Füße, die Hand → die Hände.\nQuestion at the doctor: Was fehlt Ihnen? (What's wrong?)","examples":[["Mein Hals tut weh.","My throat hurts."],["Ich habe seit gestern Fieber.","I've had a fever since yesterday."],["Gute Besserung!","Get well soon!"]]},
- "drills":[["Mein Kopf ___ weh.","tut","one thing"],["Meine Füße ___ weh.","tun","plural"],["Ich habe ___. (headache, one word)","Kopfschmerzen","Kopf + Schmerzen"],["Trinken ___ viel Tee! (formal)","Sie","Sie-imperative"],["___ Sie im Bett! (bleiben)","Bleiben","Sie-imperative"],["das Auge → die ___","Augen","plural"],["der Zahn → die ___","Zähne","plural with umlaut"],["Was ___ Ihnen?","fehlt","fehlen"]],
- "vocab":[["der Körper, -","body"],["der Kopf, ¨-e","head"],["das Auge, -n","eye"],["das Ohr, -en","ear"],["die Nase, -n","nose"],["der Mund, ¨-er","mouth"],["der Zahn, ¨-e","tooth"],["der Hals, ¨-e","throat / neck"],["der Arm, -e","arm"],["die Hand, ¨-e","hand"],["der Bauch, ¨-e","belly"],["der Rücken, -","back"],["das Bein, -e","leg"],["der Fuß, ¨-e","foot"],["krank","ill"],["gesund","healthy"],["die Schmerzen (pl.)","pain"],["das Fieber","fever"],["die Erkältung, -en","cold"],["die Praxis, Praxen","doctor's practice"],["das Medikament, -e","medicine"],["die Tablette, -n","pill"],["wehtun","to hurt"],["Gute Besserung!","Get well soon!"],["die Krankmeldung, -en","sick note"],["die Versichertenkarte, -n","health insurance card"],["der Termin, -e","appointment"],["seit","since / for"]],
- "speak":"Call a doctor's practice: say what's wrong since when, and ask for an appointment.",
- "write":"Write a short message to your employer saying you're ill and can't come to work."},
-{"id":"a1u12","title":"Was hast du gemacht?","topic":"Talking about the past: Perfekt, war & hatte","nicos":[71,76],
- "videos":["Super Easy German Perfekt past tense","Learn German with Anja Perfekt haben sein"],
- "grammar":{"title":"Perfekt (spoken past) + war / hatte","text":"Spoken German mostly uses the Perfekt: haben or sein (position 2) + past participle (at the END).\n- regular: machen → gemacht, kaufen → gekauft, arbeiten → gearbeitet\n- irregular: essen → gegessen, trinken → getrunken, sehen → gesehen, schlafen → geschlafen\n- verbs ending in -ieren and verbs starting with be-/ver- get no ge-: studiert, besucht\nUse sein for movement from A to B or change: gehen → ist gegangen, fahren → ist gefahren, kommen → ist gekommen.\nFor sein and haben use the simple past: ich war, du warst, er war / ich hatte, du hattest, er hatte.","examples":[["Ich habe gestern gearbeitet.","I worked yesterday."],["Wir sind nach Hamburg gefahren.","We went to Hamburg."],["Am Wochenende war ich krank.","At the weekend I was ill."]]},
- "drills":[["Ich ___ Pizza gegessen.","habe","haben or sein?"],["Wir ___ nach Berlin gefahren.","sind","movement → sein"],["Er ist ins Kino ___. (gehen)","gegangen","irregular"],["Hast du Deutsch ___? (lernen)","gelernt","regular"],["Gestern ___ ich müde. (sein, past)","war","Präteritum"],["Sie (she) ___ keine Zeit. (haben, past)","hatte","Präteritum"],["Was hast du am Wochenende ___? (machen)","gemacht","regular"],["Ich habe meine Oma ___. (besuchen)","besucht","be- → no ge-"]],
- "vocab":[["gestern","yesterday"],["letzte Woche","last week"],["am Wochenende","at the weekend"],["die Reise, -n","trip"],["der Urlaub","holiday / vacation"],["das Wetter","weather"],["die Sonne","sun"],["der Regen","rain"],["kalt","cold"],["warm","warm"],["gemacht","done / made"],["gegessen","eaten"],["getrunken","drunk"],["gesehen","seen"],["gekauft","bought"],["gearbeitet","worked"],["gelernt","learned"],["gespielt","played"],["gegangen","gone / walked"],["gefahren","driven / travelled"],["gekommen","come"],["geschlafen","slept"],["getroffen","met"],["besucht","visited"],["war","was"],["hatte","had"],["schon","already"],["noch nicht","not yet"]],
- "speak":"Tell what you did last weekend: where you went, what you ate, who you met.",
- "write":"Write a postcard from a trip: where you were, what you did, what the weather was like."}
-]},
-{"id":"A2","name":"A2 · Everyday life","gen":true,"units":[
-{"id":"a2u1","title":"Alltag und Routinen","topic":"Daily life in more detail","grammarTopic":"Reflexive verbs (sich waschen, sich freuen); time expressions","nicos":[1,8],"videos":["Learn German with Anja reflexive verbs","Easy German daily life Germany"]},
-{"id":"a2u2","title":"Erinnerungen erzählen","topic":"Talking about experiences and childhood","grammarTopic":"Perfekt vs. Präteritum; modal verbs in the past (konnte, musste, wollte)","nicos":[9,16],"videos":["Learn German with Anja Präteritum modal verbs","Super Easy German childhood memories"]},
-{"id":"a2u3","title":"Wohnen und Umziehen","topic":"Moving house, WG life, neighbours","grammarTopic":"Two-way prepositions (Wechselpräpositionen): liegen/legen, stehen/stellen, hängen","nicos":[17,24],"videos":["Learn German with Anja Wechselpräpositionen","Easy German WG shared flat"]},
-{"id":"a2u4","title":"Arbeit und Bewerbung","topic":"Work, job search, applications","grammarTopic":"Subordinate clauses with weil, dass, wenn (verb at the end)","nicos":[25,32],"videos":["Learn German with Anja weil dass","Easy German job interview Germany"]},
-{"id":"a2u5","title":"Kleidung und Einkaufen","topic":"Clothes, shopping, comparing","grammarTopic":"Adjective endings (nominative & accusative); comparative & superlative","nicos":[33,40],"videos":["Learn German with Anja adjective endings","Learn German with Anja comparative superlative"]},
-{"id":"a2u6","title":"Gesundheit und Sport","topic":"Health, fitness, healthy habits","grammarTopic":"Dative verbs (helfen, gefallen, gehören); sollen; personal pronouns in the dative","nicos":[41,48],"videos":["Learn German with Anja dative verbs","Super Easy German gym fitness"]},
-{"id":"a2u7","title":"Reisen und Verkehr","topic":"Travel, Deutsche Bahn, holidays","grammarTopic":"Local prepositions (nach, in, zu, an); wenn-clauses; indirect questions with ob / W-words","nicos":[49,56],"videos":["Easy German Deutsche Bahn","Learn German with Anja indirect questions"]},
-{"id":"a2u8","title":"Medien und Kommunikation","topic":"Phones, internet, polite requests","grammarTopic":"Konjunktiv II for politeness: würde, könnte, hätte gern","nicos":[57,64],"videos":["Learn German with Anja Konjunktiv II polite","Easy German social media"]},
-{"id":"a2u9","title":"Feste und Beziehungen","topic":"Celebrations, friendship, relationships","grammarTopic":"Verbs with prepositions (sich freuen auf/über, warten auf); da-/wo- words","nicos":[65,70],"videos":["Learn German with Anja verbs with prepositions","Easy German German holidays Christmas"]},
-{"id":"a2u10","title":"Ämter und Alltag in Deutschland","topic":"Anmeldung, bank, insurance, appointments","grammarTopic":"Infinitive with zu (basics); um … zu; formal letters and emails","nicos":[71,76],"videos":["Easy German Anmeldung Bürgeramt","Learn German with Anja um zu"]}
-]},
-{"id":"B1","name":"B1 · Independent","gen":true,"units":[
-{"id":"b1u1","title":"Lebenswege","topic":"Biographies, life decisions","grammarTopic":"Präteritum of regular & irregular verbs in written narration","nicos":[1,8],"videos":["Learn German with Anja Präteritum","Easy German life story interview"]},
-{"id":"b1u2","title":"Arbeitswelt","topic":"Workplace communication, careers","grammarTopic":"Relative clauses (der/die/das, with prepositions)","nicos":[9,16],"videos":["Learn German with Anja relative clauses","Easy German working in Germany"]},
-{"id":"b1u3","title":"Umwelt und Natur","topic":"Environment, climate, sustainability","grammarTopic":"Passive voice (Präsens) with werden","nicos":[17,24],"videos":["Learn German with Anja passive voice","Easy German climate environment"]},
-{"id":"b1u4","title":"Medien und Nachrichten","topic":"News, media habits, opinions","grammarTopic":"Connectors: obwohl, trotzdem, deshalb, sondern","nicos":[25,32],"videos":["Learn German with Anja obwohl trotzdem","nachrichtenleicht"]},
-{"id":"b1u5","title":"Stress und Wohlbefinden","topic":"Work-life balance, wellbeing","grammarTopic":"Infinitive with zu after verbs & adjectives; ohne/statt … zu","nicos":[33,40],"videos":["Learn German with Anja infinitive with zu","Easy German stress work life balance"]},
-{"id":"b1u6","title":"Nachbarn und Zusammenleben","topic":"Living together, conflicts, rules","grammarTopic":"Genitive; wegen, trotz, während","nicos":[41,48],"videos":["Learn German with Anja genitive","Easy German neighbours Germany"]},
-{"id":"b1u7","title":"Geld und Konsum","topic":"Money, banking, consumer habits","grammarTopic":"Konjunktiv II for wishes & hypotheticals (wenn ich … hätte, würde ich …)","nicos":[49,56],"videos":["Learn German with Anja Konjunktiv II wishes","Easy German money saving Germany"]},
-{"id":"b1u8","title":"Bildung und Lernen","topic":"School system, university, lifelong learning","grammarTopic":"Plusquamperfekt; nachdem, bevor, seitdem","nicos":[57,64],"videos":["Learn German with Anja Plusquamperfekt","Easy German university Germany"]},
-{"id":"b1u9","title":"Gesellschaft und Politik","topic":"Society, voting, civic life (Leben in Deutschland)","grammarTopic":"Passive in the past; n-declension","nicos":[65,70],"videos":["Learn German with Anja passive past","Easy German politics explained"]},
-{"id":"b1u10","title":"Meinungen und Diskussionen","topic":"Giving opinions, agreeing, disagreeing","grammarTopic":"Two-part connectors (sowohl … als auch, weder … noch, entweder … oder); Redemittel","nicos":[71,76],"videos":["Learn German with Anja two-part conjunctions","Easy German street interview opinions"]}
-]},
-{"id":"B2","name":"B2 · Confident","gen":true,"units":[
-{"id":"b2u1","title":"Karriere und Arbeitsmarkt","topic":"Careers, job market, interviews","grammarTopic":"Nominalisation (Nominalstil) vs. verbal style","videos":["Deutsch mit Marija B2 Nominalisierung","Easy German career Germany"]},
-{"id":"b2u2","title":"Wirtschaft und Finanzen","topic":"Economy, companies, personal finance","grammarTopic":"Extended participle attributes (die steigenden Preise, das gestern veröffentlichte Ergebnis)","videos":["German B2 Partizipialattribute","Tagesschau Wirtschaft"]},
-{"id":"b2u3","title":"Wissenschaft und Technik","topic":"Tech, AI, research","grammarTopic":"Passive with modal verbs; alternatives to the passive (sich lassen, -bar, sein + zu)","videos":["German B2 Passiversatz","Easy German technology AI"]},
-{"id":"b2u4","title":"Gesellschaft und Migration","topic":"Migration, integration, diversity","grammarTopic":"Konjunktiv I and indirect speech","videos":["German B2 Konjunktiv I indirekte Rede","Easy German integration Germany"]},
-{"id":"b2u5","title":"Zukunft und Umwelt","topic":"Future scenarios, climate policy","grammarTopic":"Futur I & II; expressing assumptions (wohl, vermutlich, dürfte)","videos":["German B2 Futur II Vermutung","Tagesschau in 100 Sekunden"]},
-{"id":"b2u6","title":"Echte Umgangssprache","topic":"Colloquial German, slang, regional speech","grammarTopic":"Modal particles (doch, ja, mal, halt, eben); colloquial contractions","videos":["Easy German modal particles doch ja mal","Easy German slang words"]},
-{"id":"b2u7","title":"Kultur und Geschichte","topic":"German history, culture, the arts","grammarTopic":"je … desto; Konjunktiv II in the past (hätte … gemacht)","videos":["German B2 je desto","Easy German history Berlin Wall"]},
-{"id":"b2u8","title":"Recht und Verwaltung","topic":"Contracts, rights, official letters","grammarTopic":"Noun-verb combinations (Funktionsverbgefüge: in Kraft treten, eine Entscheidung treffen)","videos":["German B2 Funktionsverbgefüge","Easy German bureaucracy Germany"]},
-{"id":"b2u9","title":"Psychologie und Gesundheit","topic":"Mental load, habits, health system","grammarTopic":"Prepositional adverbs (darauf, worüber) and complex verb-preposition structures","videos":["German B2 Präpositionaladverbien","Easy German health system Germany"]},
-{"id":"b2u10","title":"Argumentieren und Präsentieren","topic":"Debates, presentations, formal writing","grammarTopic":"Argumentation structures; formal letters & essays (Erörterung)","videos":["Deutsch mit Marija B2 Erörterung","German B2 presentation phrases"]}
-]}
-]}
+{
+"id": "A1",
+"name": "A1 · Foundations",
+"units": [
+{
+"id": "a1u1",
+"title": "Hallo! Ich bin …",
+"topic": "Greetings, introducing yourself, the verb sein",
+"nicos": [
+1,
+6
+],
+"videos": [
+"Super Easy German introduce yourself",
+"Learn German with Anja verb sein"
+],
+"grammar": {
+"title": "sein (to be) + personal pronouns",
+"text": "German verbs change their ending for each person. 'sein' is irregular, so learn it by heart:\n- ich bin · du bist · er/sie/es ist\n- wir sind · ihr seid · sie/Sie sind\n'Sie' with a capital S is the polite 'you' (strangers, officials, your boss). 'du' is for friends, family, kids and colleagues who offer it.\nQuestions with a W-word put the verb in 2nd place: Wie heißt du? Woher kommst du? Wer ist das?",
+"examples": [
+[
+"Ich bin Lea.",
+"I am Lea."
+],
+[
+"Wie geht es Ihnen?",
+"How are you? (polite)"
+],
+[
+"Wir sind Studenten.",
+"We are students."
+]
+]
+},
+"drills": [
+[
+"Ich ___ Anna.",
+"bin",
+"sein"
+],
+[
+"Du ___ aus Berlin.",
+"bist",
+"sein"
+],
+[
+"Er ___ Student.",
+"ist",
+"sein"
+],
+[
+"Wir ___ Freunde.",
+"sind",
+"sein"
+],
+[
+"Ihr ___ sehr nett.",
+"seid",
+"sein"
+],
+[
+"___ Sie Herr Müller?",
+"Sind",
+"sein"
+],
+[
+"___ heißt du? – Ich heiße Tom.",
+"Wie",
+"question word"
+],
+[
+"___ ist das? – Das ist Maria.",
+"Wer",
+"question word"
+]
+],
+"vocab": [
+[
+"hallo",
+"hello"
+],
+[
+"guten Morgen",
+"good morning"
+],
+[
+"guten Tag",
+"good day / hello"
+],
+[
+"guten Abend",
+"good evening"
+],
+[
+"tschüss",
+"bye"
+],
+[
+"auf Wiedersehen",
+"goodbye (polite)"
+],
+[
+"danke",
+"thank you"
+],
+[
+"bitte",
+"please / you're welcome"
+],
+[
+"ja",
+"yes"
+],
+[
+"nein",
+"no"
+],
+[
+"Wie heißt du?",
+"What's your name?"
+],
+[
+"Ich heiße …",
+"My name is …"
+],
+[
+"Wie geht's?",
+"How's it going?"
+],
+[
+"gut",
+"good"
+],
+[
+"sehr",
+"very"
+],
+[
+"nicht so gut",
+"not so good"
+],
+[
+"der Name, -n",
+"name"
+],
+[
+"der Vorname, -n",
+"first name"
+],
+[
+"der Nachname, -n",
+"surname"
+],
+[
+"die Frau, -en",
+"woman / Mrs."
+],
+[
+"der Herr, -en",
+"Mr. / gentleman"
+],
+[
+"Entschuldigung!",
+"Excuse me! / Sorry!"
+],
+[
+"Freut mich.",
+"Nice to meet you."
+],
+[
+"ich bin",
+"I am"
+],
+[
+"du bist",
+"you are (informal)"
+],
+[
+"Sie",
+"you (polite)"
+],
+[
+"woher",
+"where from"
+],
+[
+"wer",
+"who"
+]
+],
+"speak": "Introduce yourself in 4–5 sentences: your name, how you are, where you come from, and say goodbye.",
+"write": "Write a short message to a new neighbour: greet them, say your name and where you're from, and say goodbye."
+},
+{
+"id": "a1u2",
+"title": "Woher kommst du?",
+"topic": "Countries, languages, regular verbs in the present",
+"nicos": [
+7,
+12
+],
+"videos": [
+"Super Easy German where are you from",
+"Learn German with Anja present tense regular verbs"
+],
+"grammar": {
+"title": "Regular verbs in the present tense",
+"text": "Take the infinitive (wohnen), remove -en (wohn-), add the ending:\n- ich wohne · du wohnst · er/sie/es wohnt\n- wir wohnen · ihr wohnt · sie/Sie wohnen\nIf the stem ends in -t or -d, add an extra -e: du arbeitest, er arbeitet.\n'sprechen' changes its vowel for du and er/sie/es: du sprichst, er spricht.\nIn a normal sentence the verb is always in position 2: Ich lerne Deutsch. / Heute lerne ich Deutsch.",
+"examples": [
+[
+"Ich wohne in Köln.",
+"I live in Cologne."
+],
+[
+"Woher kommst du?",
+"Where are you from?"
+],
+[
+"Sie spricht Englisch und Deutsch.",
+"She speaks English and German."
+]
+]
+},
+"drills": [
+[
+"Ich ___ in Hamburg. (wohnen)",
+"wohne",
+"ich → -e"
+],
+[
+"Du ___ aus Spanien. (kommen)",
+"kommst",
+"du → -st"
+],
+[
+"Sie (she) ___ Deutsch. (lernen)",
+"lernt",
+"er/sie → -t"
+],
+[
+"Wir ___ in Köln. (studieren)",
+"studieren",
+"wir → -en"
+],
+[
+"Ihr ___ viel. (arbeiten)",
+"arbeitet",
+"stem ends in -t"
+],
+[
+"Er ___ bei Siemens. (arbeiten)",
+"arbeitet",
+"stem ends in -t"
+],
+[
+"Woher ___ du?",
+"kommst",
+"kommen"
+],
+[
+"Du ___ gut Deutsch. (sprechen)",
+"sprichst",
+"e → i"
+]
+],
+"vocab": [
+[
+"kommen",
+"to come"
+],
+[
+"wohnen",
+"to live (reside)"
+],
+[
+"sprechen",
+"to speak"
+],
+[
+"lernen",
+"to learn"
+],
+[
+"arbeiten",
+"to work"
+],
+[
+"studieren",
+"to study (at uni)"
+],
+[
+"heißen",
+"to be called"
+],
+[
+"das Land, ¨-er",
+"country"
+],
+[
+"die Stadt, ¨-e",
+"city"
+],
+[
+"die Sprache, -n",
+"language"
+],
+[
+"Deutschland",
+"Germany"
+],
+[
+"Österreich",
+"Austria"
+],
+[
+"die Schweiz",
+"Switzerland"
+],
+[
+"die Türkei",
+"Turkey"
+],
+[
+"Englisch",
+"English (language)"
+],
+[
+"Deutsch",
+"German (language)"
+],
+[
+"aus",
+"from"
+],
+[
+"in",
+"in"
+],
+[
+"wo",
+"where"
+],
+[
+"die Adresse, -n",
+"address"
+],
+[
+"die Straße, -n",
+"street"
+],
+[
+"die Telefonnummer, -n",
+"phone number"
+],
+[
+"die E-Mail, -s",
+"email"
+],
+[
+"der Student, -en / die Studentin, -nen",
+"student"
+],
+[
+"die Universität, -en",
+"university"
+],
+[
+"ein bisschen",
+"a little"
+],
+[
+"auch",
+"also"
+],
+[
+"aber",
+"but"
+]
+],
+"speak": "Say where you come from, where you live now, which languages you speak and what you study.",
+"write": "Fill in an imaginary language-course form in full sentences: name, country, city, address, languages."
+},
+{
+"id": "a1u3",
+"title": "Meine Familie",
+"topic": "Family, numbers up to 100, haben, mein/dein",
+"nicos": [
+13,
+18
+],
+"videos": [
+"Super Easy German family vocabulary",
+"Learn German with Anja numbers 1-100"
+],
+"grammar": {
+"title": "haben + possessive mein / dein",
+"text": "haben (to have) is irregular for du and er/sie/es:\n- ich habe · du hast · er/sie/es hat\n- wir haben · ihr habt · sie/Sie haben\nPossessives follow the gender of the thing owned: mein Vater (der), meine Mutter (die), mein Kind (das), meine Eltern (plural). Same for dein / deine.\nNumbers 21–99 are said 'backwards': 24 = vierundzwanzig (four-and-twenty).",
+"examples": [
+[
+"Ich habe eine Schwester.",
+"I have a sister."
+],
+[
+"Das ist meine Mutter.",
+"This is my mother."
+],
+[
+"Mein Opa ist achtzig.",
+"My grandpa is eighty."
+]
+]
+},
+"drills": [
+[
+"Ich ___ zwei Brüder.",
+"habe",
+"haben"
+],
+[
+"___ du Geschwister?",
+"Hast",
+"haben"
+],
+[
+"Er ___ eine Tochter.",
+"hat",
+"haben"
+],
+[
+"Das ist ___ Mutter. (my)",
+"meine",
+"die Mutter"
+],
+[
+"Das ist ___ Vater. (my)",
+"mein",
+"der Vater"
+],
+[
+"Ist das ___ Schwester? (your, du)",
+"deine",
+"die Schwester"
+],
+[
+"Wir ___ ein Kind.",
+"haben",
+"haben"
+],
+[
+"34 in words:",
+"vierunddreißig",
+"four-and-thirty"
+]
+],
+"vocab": [
+[
+"die Familie, -n",
+"family"
+],
+[
+"die Mutter, ¨",
+"mother"
+],
+[
+"der Vater, ¨",
+"father"
+],
+[
+"die Eltern (pl.)",
+"parents"
+],
+[
+"der Bruder, ¨",
+"brother"
+],
+[
+"die Schwester, -n",
+"sister"
+],
+[
+"die Geschwister (pl.)",
+"siblings"
+],
+[
+"der Sohn, ¨-e",
+"son"
+],
+[
+"die Tochter, ¨",
+"daughter"
+],
+[
+"das Kind, -er",
+"child"
+],
+[
+"die Oma, -s",
+"grandma"
+],
+[
+"der Opa, -s",
+"grandpa"
+],
+[
+"der Mann, ¨-er",
+"man / husband"
+],
+[
+"die Frau, -en",
+"woman / wife"
+],
+[
+"verheiratet",
+"married"
+],
+[
+"ledig",
+"single"
+],
+[
+"alt",
+"old"
+],
+[
+"Wie alt bist du?",
+"How old are you?"
+],
+[
+"das Jahr, -e",
+"year"
+],
+[
+"zwanzig",
+"twenty"
+],
+[
+"dreißig",
+"thirty"
+],
+[
+"vierzig",
+"forty"
+],
+[
+"fünfzig",
+"fifty"
+],
+[
+"hundert",
+"hundred"
+],
+[
+"einundzwanzig",
+"twenty-one"
+],
+[
+"haben",
+"to have"
+],
+[
+"der Freund, -e",
+"friend / boyfriend"
+],
+[
+"die Freundin, -nen",
+"friend / girlfriend"
+]
+],
+"speak": "Describe your family: who they are, how old they are and where they live.",
+"write": "Write 5–6 sentences about a family photo: who is in it and one detail about each person."
+},
+{
+"id": "a1u4",
+"title": "Essen und Trinken",
+"topic": "Food & drink, der/die/das, ein/kein, möchten",
+"nicos": [
+19,
+24
+],
+"videos": [
+"Super Easy German food vocabulary",
+"Learn German with Anja der die das articles"
+],
+"grammar": {
+"title": "Articles der/die/das, ein/eine, kein + möchten",
+"text": "Every noun has a gender: der (masculine), die (feminine), das (neuter). Always learn nouns WITH their article.\n- definite: der Käse · die Milch · das Brot · die Äpfel (plural)\n- indefinite: ein Käse · eine Milch · ein Brot · (no plural)\n- negative: kein Käse · keine Milch · kein Brot · keine Äpfel\n'möchten' (would like) is the polite way to order: ich möchte · du möchtest · er/sie möchte · wir möchten · ihr möchtet · sie möchten.\n'essen' changes vowel: du isst, er isst.",
+"examples": [
+[
+"Ich möchte einen Kaffee, bitte.",
+"I'd like a coffee, please."
+],
+[
+"Das ist kein Tee.",
+"That's not tea."
+],
+[
+"Isst du gern Fisch?",
+"Do you like eating fish?"
+]
+]
+},
+"drills": [
+[
+"___ Käse (der / die / das)",
+"der",
+"masculine"
+],
+[
+"___ Milch (der / die / das)",
+"die",
+"feminine"
+],
+[
+"___ Brot (der / die / das)",
+"das",
+"neuter"
+],
+[
+"Das ist ___ Banane. (a)",
+"eine",
+"die Banane"
+],
+[
+"Das ist ___ Ei. (a)",
+"ein",
+"das Ei"
+],
+[
+"Das ist ___ Tee, das ist Kaffee. (not a)",
+"kein",
+"der Tee"
+],
+[
+"Was ___ du trinken? (möchten)",
+"möchtest",
+"du"
+],
+[
+"Er ___ gern Fisch. (essen)",
+"isst",
+"e → i"
+]
+],
+"vocab": [
+[
+"das Brot, -e",
+"bread"
+],
+[
+"das Brötchen, -",
+"bread roll"
+],
+[
+"der Käse",
+"cheese"
+],
+[
+"die Wurst, ¨-e",
+"sausage / cold cuts"
+],
+[
+"das Ei, -er",
+"egg"
+],
+[
+"der Apfel, ¨",
+"apple"
+],
+[
+"die Banane, -n",
+"banana"
+],
+[
+"die Kartoffel, -n",
+"potato"
+],
+[
+"das Fleisch",
+"meat"
+],
+[
+"der Fisch, -e",
+"fish"
+],
+[
+"das Gemüse",
+"vegetables"
+],
+[
+"das Obst",
+"fruit"
+],
+[
+"der Reis",
+"rice"
+],
+[
+"die Nudeln (pl.)",
+"pasta / noodles"
+],
+[
+"die Milch",
+"milk"
+],
+[
+"das Wasser",
+"water"
+],
+[
+"der Kaffee",
+"coffee"
+],
+[
+"der Tee",
+"tea"
+],
+[
+"der Saft, ¨-e",
+"juice"
+],
+[
+"das Bier, -e",
+"beer"
+],
+[
+"das Frühstück",
+"breakfast"
+],
+[
+"das Mittagessen",
+"lunch"
+],
+[
+"das Abendessen",
+"dinner"
+],
+[
+"essen",
+"to eat"
+],
+[
+"trinken",
+"to drink"
+],
+[
+"möchten",
+"would like"
+],
+[
+"lecker",
+"tasty"
+],
+[
+"Hunger haben",
+"to be hungry"
+]
+],
+"speak": "You're in a café. Order breakfast and a drink, ask what something is, and say what you don't want.",
+"write": "Write what you usually eat for breakfast, lunch and dinner, and what you never eat."
+},
+{
+"id": "a1u5",
+"title": "Einkaufen",
+"topic": "Shopping, prices, the accusative case",
+"nicos": [
+25,
+30
+],
+"videos": [
+"Super Easy German supermarket shopping",
+"Learn German with Anja accusative case"
+],
+"grammar": {
+"title": "The accusative (direct object)",
+"text": "The thing you buy, need, have or take is the direct object → accusative. Only masculine words change:\n- der → den · ein → einen · kein → keinen\n- die, das and plural stay the same.\nIch kaufe den Käse / einen Apfel / keinen Kaffee.\n'nehmen' (to take) is irregular: ich nehme · du nimmst · er nimmt.\nUseful: Was kostet …? / Wie viel kostet das? – Das kostet 2,50 € (zwei Euro fünfzig).",
+"examples": [
+[
+"Ich brauche einen Apfel.",
+"I need an apple."
+],
+[
+"Wir nehmen das Brot.",
+"We'll take the bread."
+],
+[
+"Hast du keinen Hunger?",
+"Aren't you hungry?"
+]
+]
+},
+"drills": [
+[
+"Ich kaufe ___ Apfel. (a)",
+"einen",
+"der Apfel"
+],
+[
+"Wir brauchen ___ Milch. (the)",
+"die",
+"die Milch"
+],
+[
+"Ich nehme ___ Brot. (the)",
+"das",
+"das Brot"
+],
+[
+"Hast du ___ Käse? (the)",
+"den",
+"der Käse"
+],
+[
+"Ich habe ___ Tüte. (no)",
+"keine",
+"die Tüte"
+],
+[
+"Er ___ zwei Kilo Äpfel. (nehmen)",
+"nimmt",
+"e → i"
+],
+[
+"Was ___ das? – 3 Euro.",
+"kostet",
+"kosten"
+],
+[
+"Ich brauche ___ Kaffee. (no)",
+"keinen",
+"der Kaffee"
+]
+],
+"vocab": [
+[
+"kaufen",
+"to buy"
+],
+[
+"kosten",
+"to cost"
+],
+[
+"brauchen",
+"to need"
+],
+[
+"nehmen",
+"to take"
+],
+[
+"der Euro, -s",
+"euro"
+],
+[
+"der Cent, -s",
+"cent"
+],
+[
+"der Preis, -e",
+"price"
+],
+[
+"teuer",
+"expensive"
+],
+[
+"billig",
+"cheap"
+],
+[
+"das Geschäft, -e",
+"shop"
+],
+[
+"der Supermarkt, ¨-e",
+"supermarket"
+],
+[
+"die Bäckerei, -en",
+"bakery"
+],
+[
+"der Markt, ¨-e",
+"market"
+],
+[
+"die Kasse, -n",
+"checkout / till"
+],
+[
+"bezahlen",
+"to pay"
+],
+[
+"bar",
+"in cash"
+],
+[
+"mit Karte",
+"by card"
+],
+[
+"die Tüte, -n",
+"(shopping) bag"
+],
+[
+"das Kilo, -s",
+"kilo"
+],
+[
+"das Gramm",
+"gram"
+],
+[
+"die Flasche, -n",
+"bottle"
+],
+[
+"die Packung, -en",
+"pack / package"
+],
+[
+"das Stück, -e",
+"piece"
+],
+[
+"Was kostet …?",
+"How much is …?"
+],
+[
+"Wie viel?",
+"How much?"
+],
+[
+"Sonst noch etwas?",
+"Anything else?"
+],
+[
+"Das macht … Euro.",
+"That comes to … euros."
+],
+[
+"die Quittung, -en",
+"receipt"
+]
+],
+"speak": "Role-play at a market stall: ask for three items, ask prices, and pay by card.",
+"write": "Write a shopping list in full sentences: what you need, how much, and what you don't need."
+},
+{
+"id": "a1u6",
+"title": "Meine Wohnung",
+"topic": "Home, furniture, adjectives, nicht vs. kein, es gibt",
+"nicos": [
+31,
+36
+],
+"videos": [
+"Super Easy German apartment tour",
+"Learn German with Anja nicht or kein"
+],
+"grammar": {
+"title": "nicht vs. kein + es gibt",
+"text": "kein negates a noun that would have ein or no article: Ich habe kein Sofa. Das ist keine Küche.\nnicht negates everything else — verbs, adjectives, names, nouns with der/die/das: Die Wohnung ist nicht groß. Ich wohne nicht in Berlin.\n'es gibt' (there is / there are) is followed by the accusative: Es gibt einen Balkon. Es gibt keinen Aufzug.\nAdjectives after sein don't change: Das Zimmer ist hell. Die Zimmer sind hell.",
+"examples": [
+[
+"Die Küche ist nicht groß.",
+"The kitchen isn't big."
+],
+[
+"Es gibt einen Balkon.",
+"There is a balcony."
+],
+[
+"Wir haben keinen Tisch.",
+"We don't have a table."
+]
+]
+},
+"drills": [
+[
+"Die Wohnung ist ___ groß. (not)",
+"nicht",
+"adjective"
+],
+[
+"Das ist ___ Balkon. (not a)",
+"kein",
+"der Balkon"
+],
+[
+"Ich habe ___ Sofa. (no)",
+"kein",
+"das Sofa"
+],
+[
+"Es gibt ___ Tisch. (a)",
+"einen",
+"der Tisch, accusative"
+],
+[
+"Das Zimmer ist ___ hell. (not)",
+"nicht",
+"adjective"
+],
+[
+"Wir haben ___ Küche. (no)",
+"keine",
+"die Küche"
+],
+[
+"Es ___ zwei Zimmer.",
+"gibt",
+"es gibt"
+],
+[
+"Das Bad ist klein, nicht ___.",
+"groß",
+"opposite"
+]
+],
+"vocab": [
+[
+"die Wohnung, -en",
+"flat / apartment"
+],
+[
+"das Haus, ¨-er",
+"house"
+],
+[
+"das Zimmer, -",
+"room"
+],
+[
+"die Küche, -n",
+"kitchen"
+],
+[
+"das Bad, ¨-er",
+"bathroom"
+],
+[
+"das Schlafzimmer, -",
+"bedroom"
+],
+[
+"das Wohnzimmer, -",
+"living room"
+],
+[
+"der Balkon, -e",
+"balcony"
+],
+[
+"der Tisch, -e",
+"table"
+],
+[
+"der Stuhl, ¨-e",
+"chair"
+],
+[
+"das Bett, -en",
+"bed"
+],
+[
+"der Schrank, ¨-e",
+"cupboard / wardrobe"
+],
+[
+"das Sofa, -s",
+"sofa"
+],
+[
+"die Lampe, -n",
+"lamp"
+],
+[
+"das Fenster, -",
+"window"
+],
+[
+"die Tür, -en",
+"door"
+],
+[
+"die Miete, -n",
+"rent"
+],
+[
+"groß",
+"big"
+],
+[
+"klein",
+"small"
+],
+[
+"hell",
+"bright"
+],
+[
+"dunkel",
+"dark"
+],
+[
+"neu",
+"new"
+],
+[
+"schön",
+"beautiful / nice"
+],
+[
+"ruhig",
+"quiet"
+],
+[
+"laut",
+"loud"
+],
+[
+"es gibt",
+"there is / are"
+],
+[
+"mieten",
+"to rent"
+],
+[
+"der Nachbar, -n",
+"neighbour"
+]
+],
+"speak": "Describe your flat or room: how many rooms, what's in them, what you like and what's missing.",
+"write": "Write a short ad for a WG room: size, furniture, rent, and what there isn't."
+},
+{
+"id": "a1u7",
+"title": "Mein Tag",
+"topic": "Time, daily routine, separable verbs, word order",
+"nicos": [
+37,
+44
+],
+"videos": [
+"Super Easy German daily routine",
+"Learn German with Anja separable verbs",
+"Learn German with Anja telling the time"
+],
+"grammar": {
+"title": "Separable verbs + verb in position 2",
+"text": "Many verbs have a prefix that jumps to the END of the sentence: aufstehen → Ich stehe um 7 Uhr auf. anrufen → Er ruft seine Mutter an.\nThe conjugated verb always stays in position 2, even when you start with a time: Um 7 Uhr stehe ich auf. Am Abend sehe ich fern.\nTelling time: 8:30 = halb neun (half to nine!), 8:15 = Viertel nach acht, 8:45 = Viertel vor neun. 'um' = at: um 9 Uhr.",
+"examples": [
+[
+"Ich stehe um sechs Uhr auf.",
+"I get up at six."
+],
+[
+"Am Samstag kaufe ich ein.",
+"On Saturday I go shopping."
+],
+[
+"Der Kurs fängt um halb zehn an.",
+"The course starts at 9:30."
+]
+]
+},
+"drills": [
+[
+"Ich stehe um sieben Uhr ___.",
+"auf",
+"aufstehen"
+],
+[
+"Er ___ seine Mutter an. (anrufen)",
+"ruft",
+"anrufen"
+],
+[
+"Der Kurs fängt um neun Uhr ___.",
+"an",
+"anfangen"
+],
+[
+"Am Abend ___ wir fern.",
+"sehen",
+"fernsehen"
+],
+[
+"Um acht Uhr ___ ich. (frühstücken)",
+"frühstücke",
+"position 2"
+],
+[
+"8:30 = halb ___",
+"neun",
+"half TO the next hour"
+],
+[
+"Wann ___ du auf?",
+"stehst",
+"aufstehen"
+],
+[
+"Am Samstag ___ ich ein. (einkaufen)",
+"kaufe",
+"einkaufen"
+]
+],
+"vocab": [
+[
+"aufstehen",
+"to get up"
+],
+[
+"frühstücken",
+"to have breakfast"
+],
+[
+"anfangen",
+"to begin"
+],
+[
+"einkaufen",
+"to go shopping"
+],
+[
+"anrufen",
+"to call (phone)"
+],
+[
+"fernsehen",
+"to watch TV"
+],
+[
+"aufräumen",
+"to tidy up"
+],
+[
+"schlafen",
+"to sleep"
+],
+[
+"die Uhr, -en",
+"clock / o'clock"
+],
+[
+"Wie spät ist es?",
+"What time is it?"
+],
+[
+"um",
+"at (time)"
+],
+[
+"halb",
+"half"
+],
+[
+"Viertel nach",
+"quarter past"
+],
+[
+"Viertel vor",
+"quarter to"
+],
+[
+"der Morgen",
+"morning"
+],
+[
+"der Vormittag",
+"late morning"
+],
+[
+"der Mittag",
+"noon"
+],
+[
+"der Nachmittag",
+"afternoon"
+],
+[
+"der Abend",
+"evening"
+],
+[
+"die Nacht, ¨-e",
+"night"
+],
+[
+"Montag",
+"Monday"
+],
+[
+"Dienstag",
+"Tuesday"
+],
+[
+"Mittwoch",
+"Wednesday"
+],
+[
+"Donnerstag",
+"Thursday"
+],
+[
+"Freitag",
+"Friday"
+],
+[
+"Samstag",
+"Saturday"
+],
+[
+"Sonntag",
+"Sunday"
+],
+[
+"das Wochenende, -n",
+"weekend"
+]
+],
+"speak": "Describe a normal weekday from waking up to going to bed, with times.",
+"write": "Write your plan for next week: one thing per day, with times (use at least 3 separable verbs)."
+},
+{
+"id": "a1u8",
+"title": "Freizeit und Hobbys",
+"topic": "Hobbies, gern/lieber, können, wollen",
+"nicos": [
+45,
+50
+],
+"videos": [
+"Super Easy German hobbies",
+"Learn German with Anja modal verbs können wollen"
+],
+"grammar": {
+"title": "Modal verbs können & wollen + gern / lieber / am liebsten",
+"text": "Modal verbs take a second verb in the infinitive at the END:\n- können: ich kann · du kannst · er kann · wir können · ihr könnt · sie können\n- wollen: ich will · du willst · er will · wir wollen · ihr wollt · sie wollen\nIch kann gut schwimmen. Wir wollen ins Kino gehen.\nLikes: Ich spiele gern Fußball (I like…). Ich lese lieber (I prefer…). Am liebsten koche ich (most of all…).",
+"examples": [
+[
+"Kannst du Gitarre spielen?",
+"Can you play guitar?"
+],
+[
+"Ich will am Wochenende wandern.",
+"I want to go hiking at the weekend."
+],
+[
+"Am liebsten höre ich Musik.",
+"Most of all I like listening to music."
+]
+]
+},
+"drills": [
+[
+"Ich ___ gut schwimmen. (können)",
+"kann",
+"können"
+],
+[
+"___ du Gitarre spielen? (können)",
+"Kannst",
+"können"
+],
+[
+"Er ___ ins Kino gehen. (wollen)",
+"will",
+"wollen"
+],
+[
+"Wir ___ am Wochenende wandern. (wollen)",
+"wollen",
+"wollen"
+],
+[
+"Ich spiele ___ Fußball. (I like it)",
+"gern",
+"gern"
+],
+[
+"Ich lese gern, aber ich koche ___. (prefer)",
+"lieber",
+"comparative of gern"
+],
+[
+"Kannst du morgen ___? (kommen)",
+"kommen",
+"infinitive at the end"
+],
+[
+"Ihr ___ gut tanzen. (können)",
+"könnt",
+"ihr"
+]
+],
+"vocab": [
+[
+"das Hobby, -s",
+"hobby"
+],
+[
+"die Freizeit",
+"free time"
+],
+[
+"spielen",
+"to play"
+],
+[
+"schwimmen",
+"to swim"
+],
+[
+"lesen",
+"to read"
+],
+[
+"kochen",
+"to cook"
+],
+[
+"tanzen",
+"to dance"
+],
+[
+"singen",
+"to sing"
+],
+[
+"reisen",
+"to travel"
+],
+[
+"wandern",
+"to hike"
+],
+[
+"Musik hören",
+"to listen to music"
+],
+[
+"ins Kino gehen",
+"to go to the cinema"
+],
+[
+"Sport machen",
+"to do sport"
+],
+[
+"das Fitnessstudio, -s",
+"gym"
+],
+[
+"Rad fahren",
+"to cycle"
+],
+[
+"gern",
+"gladly / like to"
+],
+[
+"lieber",
+"rather / prefer"
+],
+[
+"am liebsten",
+"most of all"
+],
+[
+"oft",
+"often"
+],
+[
+"manchmal",
+"sometimes"
+],
+[
+"nie",
+"never"
+],
+[
+"immer",
+"always"
+],
+[
+"können",
+"can"
+],
+[
+"wollen",
+"to want"
+],
+[
+"Lust haben",
+"to feel like (doing)"
+],
+[
+"treffen",
+"to meet"
+],
+[
+"zusammen",
+"together"
+],
+[
+"der Verein, -e",
+"club"
+]
+],
+"speak": "Talk about what you do in your free time, what you can do well, and invite a friend to do something on Saturday.",
+"write": "Write a message to a friend suggesting a weekend activity; say what you can and can't do."
+},
+{
+"id": "a1u9",
+"title": "Arbeit und Beruf",
+"topic": "Jobs, workplace, müssen, dürfen, bei/mit",
+"nicos": [
+51,
+58
+],
+"videos": [
+"Super Easy German jobs professions",
+"Learn German with Anja müssen dürfen"
+],
+"grammar": {
+"title": "müssen & dürfen + bei / mit (dative)",
+"text": "- müssen (must): ich muss · du musst · er muss · wir müssen · ihr müsst · sie müssen\n- dürfen (may / be allowed): ich darf · du darfst · er darf · wir dürfen · ihr dürft · sie dürfen\n'nicht dürfen' = must not: Hier darf man nicht rauchen.\nFemale job titles usually add -in: Lehrer → Lehrerin, Arzt → Ärztin.\nbei and mit always take the dative: bei der Firma, mit dem Chef. bei + dem = beim, zu + dem = zum.",
+"examples": [
+[
+"Ich muss heute arbeiten.",
+"I have to work today."
+],
+[
+"Darf ich kurz Pause machen?",
+"May I take a short break?"
+],
+[
+"Sie arbeitet bei einer Bank.",
+"She works at a bank."
+]
+]
+},
+"drills": [
+[
+"Ich ___ heute arbeiten. (müssen)",
+"muss",
+"müssen"
+],
+[
+"Du ___ hier nicht rauchen. (dürfen)",
+"darfst",
+"dürfen"
+],
+[
+"Sie ist Lehrer___.",
+"in",
+"female ending"
+],
+[
+"Er arbeitet ___ Siemens.",
+"bei",
+"at a company"
+],
+[
+"Ich fahre ___ dem Bus zur Arbeit.",
+"mit",
+"with"
+],
+[
+"Wir ___ um acht im Büro sein. (müssen)",
+"müssen",
+"wir"
+],
+[
+"___ ich das Fenster öffnen? (dürfen)",
+"Darf",
+"dürfen"
+],
+[
+"Er geht zum Arzt. zum = zu + ___",
+"dem",
+"contraction"
+]
+],
+"vocab": [
+[
+"der Beruf, -e",
+"profession"
+],
+[
+"die Arbeit",
+"work"
+],
+[
+"der Job, -s",
+"job"
+],
+[
+"die Firma, Firmen",
+"company"
+],
+[
+"der Chef, -s / die Chefin, -nen",
+"boss"
+],
+[
+"der Kollege, -n / die Kollegin, -nen",
+"colleague"
+],
+[
+"der Lehrer, - / die Lehrerin, -nen",
+"teacher"
+],
+[
+"der Arzt, ¨-e / die Ärztin, -nen",
+"doctor"
+],
+[
+"der Verkäufer, - / die Verkäuferin, -nen",
+"sales assistant"
+],
+[
+"der Kellner, - / die Kellnerin, -nen",
+"waiter / waitress"
+],
+[
+"der Ingenieur, -e",
+"engineer"
+],
+[
+"der Koch, ¨-e / die Köchin, -nen",
+"cook"
+],
+[
+"das Büro, -s",
+"office"
+],
+[
+"der Termin, -e",
+"appointment"
+],
+[
+"die Pause, -n",
+"break"
+],
+[
+"der Feierabend",
+"end of the working day"
+],
+[
+"verdienen",
+"to earn"
+],
+[
+"müssen",
+"must / have to"
+],
+[
+"dürfen",
+"may / be allowed to"
+],
+[
+"die Stelle, -n",
+"position / job"
+],
+[
+"Vollzeit",
+"full-time"
+],
+[
+"Teilzeit",
+"part-time"
+],
+[
+"der Kunde, -n / die Kundin, -nen",
+"customer"
+],
+[
+"die Schicht, -en",
+"shift"
+],
+[
+"der Praktikant, -en",
+"intern"
+],
+[
+"das Praktikum, Praktika",
+"internship"
+],
+[
+"der Lebenslauf, ¨-e",
+"CV"
+],
+[
+"die Bewerbung, -en",
+"application"
+]
+],
+"speak": "Describe a job you have or want: where, when, what you have to do, and what you're not allowed to do.",
+"write": "Write a short email to a boss asking if you may swap a shift (use müssen and dürfen)."
+},
+{
+"id": "a1u10",
+"title": "In der Stadt",
+"topic": "Directions, transport, imperative, dative with places",
+"nicos": [
+59,
+64
+],
+"videos": [
+"Super Easy German asking for directions",
+"Learn German with Anja imperative"
+],
+"grammar": {
+"title": "Imperative + where? (dative)",
+"text": "Imperative (giving instructions):\n- Sie: Gehen Sie geradeaus! (verb + Sie)\n- du: Geh links! / Nimm den Bus! (stem, no -st, no du)\n- ihr: Geht rechts!\nWo? (where) → dative: in dem = im (im Park), in der (in der Stadt), an dem = am (am Bahnhof).\nWohin? with zu → dative too: zu dem = zum Bahnhof, zu der = zur Post.",
+"examples": [
+[
+"Gehen Sie die zweite Straße links.",
+"Take the second street on the left."
+],
+[
+"Wie komme ich zum Bahnhof?",
+"How do I get to the station?"
+],
+[
+"Steig am Rathaus aus!",
+"Get off at the town hall!"
+]
+]
+},
+"drills": [
+[
+"___ Sie geradeaus! (gehen)",
+"Gehen",
+"Sie-imperative"
+],
+[
+"___ links! (du, gehen)",
+"Geh",
+"du-imperative"
+],
+[
+"Ich bin ___ Bahnhof. (in dem)",
+"im",
+"contraction"
+],
+[
+"Wir warten an ___ Haltestelle.",
+"der",
+"die Haltestelle, dative"
+],
+[
+"Wie komme ich ___ Post? (zu der)",
+"zur",
+"contraction"
+],
+[
+"Wie komme ich ___ Bahnhof? (zu dem)",
+"zum",
+"contraction"
+],
+[
+"Du ___ in Köln um. (umsteigen)",
+"steigst",
+"separable"
+],
+[
+"Fahr ___ Bus! (with the)",
+"mit dem",
+"der Bus, dative"
+]
+],
+"vocab": [
+[
+"der Bahnhof, ¨-e",
+"train station"
+],
+[
+"die Haltestelle, -n",
+"stop (bus/tram)"
+],
+[
+"der Bus, -se",
+"bus"
+],
+[
+"die U-Bahn, -en",
+"underground"
+],
+[
+"die S-Bahn, -en",
+"suburban train"
+],
+[
+"der Zug, ¨-e",
+"train"
+],
+[
+"die Fahrkarte, -n",
+"ticket"
+],
+[
+"die Post",
+"post office"
+],
+[
+"die Bank, -en",
+"bank"
+],
+[
+"die Apotheke, -n",
+"pharmacy"
+],
+[
+"das Krankenhaus, ¨-er",
+"hospital"
+],
+[
+"das Rathaus, ¨-er",
+"town hall"
+],
+[
+"die Kirche, -n",
+"church"
+],
+[
+"der Park, -s",
+"park"
+],
+[
+"die Ampel, -n",
+"traffic light"
+],
+[
+"die Kreuzung, -en",
+"crossroads"
+],
+[
+"links",
+"left"
+],
+[
+"rechts",
+"right"
+],
+[
+"geradeaus",
+"straight ahead"
+],
+[
+"weit",
+"far"
+],
+[
+"nah",
+"near"
+],
+[
+"fahren",
+"to drive / go (by vehicle)"
+],
+[
+"gehen",
+"to go / walk"
+],
+[
+"zu Fuß",
+"on foot"
+],
+[
+"aussteigen",
+"to get off"
+],
+[
+"umsteigen",
+"to change (trains)"
+],
+[
+"die Verspätung, -en",
+"delay"
+],
+[
+"das Gleis, -e",
+"platform / track"
+]
+],
+"speak": "Explain the way from your home to the nearest supermarket or station.",
+"write": "Write directions for a friend visiting you: which train, where to change, and the walk at the end."
+},
+{
+"id": "a1u11",
+"title": "Körper und Gesundheit",
+"topic": "Body, at the doctor's, tut weh, formal imperative",
+"nicos": [
+65,
+70
+],
+"videos": [
+"Super Easy German at the doctor",
+"Learn German with Anja body parts"
+],
+"grammar": {
+"title": "… tut / tun weh + plurals + polite instructions",
+"text": "Something hurts: Mein Kopf tut weh. (one thing) / Meine Füße tun weh. (plural)\nOr: Ich habe Kopfschmerzen / Bauchschmerzen / Rückenschmerzen.\nThe doctor uses the Sie-imperative: Bleiben Sie im Bett! Trinken Sie viel Tee! Nehmen Sie die Tabletten!\nPlurals to learn: das Auge → die Augen, der Zahn → die Zähne, der Fuß → die Füße, die Hand → die Hände.\nQuestion at the doctor: Was fehlt Ihnen? (What's wrong?)",
+"examples": [
+[
+"Mein Hals tut weh.",
+"My throat hurts."
+],
+[
+"Ich habe seit gestern Fieber.",
+"I've had a fever since yesterday."
+],
+[
+"Gute Besserung!",
+"Get well soon!"
+]
+]
+},
+"drills": [
+[
+"Mein Kopf ___ weh.",
+"tut",
+"one thing"
+],
+[
+"Meine Füße ___ weh.",
+"tun",
+"plural"
+],
+[
+"Ich habe ___. (headache, one word)",
+"Kopfschmerzen",
+"Kopf + Schmerzen"
+],
+[
+"Trinken ___ viel Tee! (formal)",
+"Sie",
+"Sie-imperative"
+],
+[
+"___ Sie im Bett! (bleiben)",
+"Bleiben",
+"Sie-imperative"
+],
+[
+"das Auge → die ___",
+"Augen",
+"plural"
+],
+[
+"der Zahn → die ___",
+"Zähne",
+"plural with umlaut"
+],
+[
+"Was ___ Ihnen?",
+"fehlt",
+"fehlen"
+]
+],
+"vocab": [
+[
+"der Körper, -",
+"body"
+],
+[
+"der Kopf, ¨-e",
+"head"
+],
+[
+"das Auge, -n",
+"eye"
+],
+[
+"das Ohr, -en",
+"ear"
+],
+[
+"die Nase, -n",
+"nose"
+],
+[
+"der Mund, ¨-er",
+"mouth"
+],
+[
+"der Zahn, ¨-e",
+"tooth"
+],
+[
+"der Hals, ¨-e",
+"throat / neck"
+],
+[
+"der Arm, -e",
+"arm"
+],
+[
+"die Hand, ¨-e",
+"hand"
+],
+[
+"der Bauch, ¨-e",
+"belly"
+],
+[
+"der Rücken, -",
+"back"
+],
+[
+"das Bein, -e",
+"leg"
+],
+[
+"der Fuß, ¨-e",
+"foot"
+],
+[
+"krank",
+"ill"
+],
+[
+"gesund",
+"healthy"
+],
+[
+"die Schmerzen (pl.)",
+"pain"
+],
+[
+"das Fieber",
+"fever"
+],
+[
+"die Erkältung, -en",
+"cold"
+],
+[
+"die Praxis, Praxen",
+"doctor's practice"
+],
+[
+"das Medikament, -e",
+"medicine"
+],
+[
+"die Tablette, -n",
+"pill"
+],
+[
+"wehtun",
+"to hurt"
+],
+[
+"Gute Besserung!",
+"Get well soon!"
+],
+[
+"die Krankmeldung, -en",
+"sick note"
+],
+[
+"die Versichertenkarte, -n",
+"health insurance card"
+],
+[
+"der Termin, -e",
+"appointment"
+],
+[
+"seit",
+"since / for"
+]
+],
+"speak": "Call a doctor's practice: say what's wrong since when, and ask for an appointment.",
+"write": "Write a short message to your employer saying you're ill and can't come to work."
+},
+{
+"id": "a1u12",
+"title": "Was hast du gemacht?",
+"topic": "Talking about the past: Perfekt, war & hatte",
+"nicos": [
+71,
+76
+],
+"videos": [
+"Super Easy German Perfekt past tense",
+"Learn German with Anja Perfekt haben sein"
+],
+"grammar": {
+"title": "Perfekt (spoken past) + war / hatte",
+"text": "Spoken German mostly uses the Perfekt: haben or sein (position 2) + past participle (at the END).\n- regular: machen → gemacht, kaufen → gekauft, arbeiten → gearbeitet\n- irregular: essen → gegessen, trinken → getrunken, sehen → gesehen, schlafen → geschlafen\n- verbs ending in -ieren and verbs starting with be-/ver- get no ge-: studiert, besucht\nUse sein for movement from A to B or change: gehen → ist gegangen, fahren → ist gefahren, kommen → ist gekommen.\nFor sein and haben use the simple past: ich war, du warst, er war / ich hatte, du hattest, er hatte.",
+"examples": [
+[
+"Ich habe gestern gearbeitet.",
+"I worked yesterday."
+],
+[
+"Wir sind nach Hamburg gefahren.",
+"We went to Hamburg."
+],
+[
+"Am Wochenende war ich krank.",
+"At the weekend I was ill."
+]
+]
+},
+"drills": [
+[
+"Ich ___ Pizza gegessen.",
+"habe",
+"haben or sein?"
+],
+[
+"Wir ___ nach Berlin gefahren.",
+"sind",
+"movement → sein"
+],
+[
+"Er ist ins Kino ___. (gehen)",
+"gegangen",
+"irregular"
+],
+[
+"Hast du Deutsch ___? (lernen)",
+"gelernt",
+"regular"
+],
+[
+"Gestern ___ ich müde. (sein, past)",
+"war",
+"Präteritum"
+],
+[
+"Sie (she) ___ keine Zeit. (haben, past)",
+"hatte",
+"Präteritum"
+],
+[
+"Was hast du am Wochenende ___? (machen)",
+"gemacht",
+"regular"
+],
+[
+"Ich habe meine Oma ___. (besuchen)",
+"besucht",
+"be- → no ge-"
+]
+],
+"vocab": [
+[
+"gestern",
+"yesterday"
+],
+[
+"letzte Woche",
+"last week"
+],
+[
+"am Wochenende",
+"at the weekend"
+],
+[
+"die Reise, -n",
+"trip"
+],
+[
+"der Urlaub",
+"holiday / vacation"
+],
+[
+"das Wetter",
+"weather"
+],
+[
+"die Sonne",
+"sun"
+],
+[
+"der Regen",
+"rain"
+],
+[
+"kalt",
+"cold"
+],
+[
+"warm",
+"warm"
+],
+[
+"gemacht",
+"done / made"
+],
+[
+"gegessen",
+"eaten"
+],
+[
+"getrunken",
+"drunk"
+],
+[
+"gesehen",
+"seen"
+],
+[
+"gekauft",
+"bought"
+],
+[
+"gearbeitet",
+"worked"
+],
+[
+"gelernt",
+"learned"
+],
+[
+"gespielt",
+"played"
+],
+[
+"gegangen",
+"gone / walked"
+],
+[
+"gefahren",
+"driven / travelled"
+],
+[
+"gekommen",
+"come"
+],
+[
+"geschlafen",
+"slept"
+],
+[
+"getroffen",
+"met"
+],
+[
+"besucht",
+"visited"
+],
+[
+"war",
+"was"
+],
+[
+"hatte",
+"had"
+],
+[
+"schon",
+"already"
+],
+[
+"noch nicht",
+"not yet"
+]
+],
+"speak": "Tell what you did last weekend: where you went, what you ate, who you met.",
+"write": "Write a postcard from a trip: where you were, what you did, what the weather was like."
+}
+]
+},
+{
+"id": "A2",
+"name": "A2 · Everyday life",
+"gen": true,
+"units": [
+{
+"id": "a2u1",
+"title": "Alltag und Routinen",
+"topic": "Daily life in more detail",
+"grammarTopic": "Reflexive verbs (sich waschen, sich freuen); time expressions",
+"nicos": [
+1,
+8
+],
+"videos": [
+"Learn German with Anja reflexive verbs",
+"Easy German daily life Germany"
+]
+},
+{
+"id": "a2u2",
+"title": "Erinnerungen erzählen",
+"topic": "Talking about experiences and childhood",
+"grammarTopic": "Perfekt vs. Präteritum; modal verbs in the past (konnte, musste, wollte)",
+"nicos": [
+9,
+16
+],
+"videos": [
+"Learn German with Anja Präteritum modal verbs",
+"Super Easy German childhood memories"
+]
+},
+{
+"id": "a2u3",
+"title": "Wohnen und Umziehen",
+"topic": "Moving house, WG life, neighbours",
+"grammarTopic": "Two-way prepositions (Wechselpräpositionen): liegen/legen, stehen/stellen, hängen",
+"nicos": [
+17,
+24
+],
+"videos": [
+"Learn German with Anja Wechselpräpositionen",
+"Easy German WG shared flat"
+]
+},
+{
+"id": "a2u4",
+"title": "Arbeit und Bewerbung",
+"topic": "Work, job search, applications",
+"grammarTopic": "Subordinate clauses with weil, dass, wenn (verb at the end)",
+"nicos": [
+25,
+32
+],
+"videos": [
+"Learn German with Anja weil dass",
+"Easy German job interview Germany"
+]
+},
+{
+"id": "a2u5",
+"title": "Kleidung und Einkaufen",
+"topic": "Clothes, shopping, comparing",
+"grammarTopic": "Adjective endings (nominative & accusative); comparative & superlative",
+"nicos": [
+33,
+40
+],
+"videos": [
+"Learn German with Anja adjective endings",
+"Learn German with Anja comparative superlative"
+]
+},
+{
+"id": "a2u6",
+"title": "Gesundheit und Sport",
+"topic": "Health, fitness, healthy habits",
+"grammarTopic": "Dative verbs (helfen, gefallen, gehören); sollen; personal pronouns in the dative",
+"nicos": [
+41,
+48
+],
+"videos": [
+"Learn German with Anja dative verbs",
+"Super Easy German gym fitness"
+]
+},
+{
+"id": "a2u7",
+"title": "Reisen und Verkehr",
+"topic": "Travel, Deutsche Bahn, holidays",
+"grammarTopic": "Local prepositions (nach, in, zu, an); wenn-clauses; indirect questions with ob / W-words",
+"nicos": [
+49,
+56
+],
+"videos": [
+"Easy German Deutsche Bahn",
+"Learn German with Anja indirect questions"
+]
+},
+{
+"id": "a2u8",
+"title": "Medien und Kommunikation",
+"topic": "Phones, internet, polite requests",
+"grammarTopic": "Konjunktiv II for politeness: würde, könnte, hätte gern",
+"nicos": [
+57,
+64
+],
+"videos": [
+"Learn German with Anja Konjunktiv II polite",
+"Easy German social media"
+]
+},
+{
+"id": "a2u9",
+"title": "Feste und Beziehungen",
+"topic": "Celebrations, friendship, relationships",
+"grammarTopic": "Verbs with prepositions (sich freuen auf/über, warten auf); da-/wo- words",
+"nicos": [
+65,
+70
+],
+"videos": [
+"Learn German with Anja verbs with prepositions",
+"Easy German German holidays Christmas"
+]
+},
+{
+"id": "a2u10",
+"title": "Ämter und Alltag in Deutschland",
+"topic": "Anmeldung, bank, insurance, appointments",
+"grammarTopic": "Infinitive with zu (basics); um … zu; formal letters and emails",
+"nicos": [
+71,
+76
+],
+"videos": [
+"Easy German Anmeldung Bürgeramt",
+"Learn German with Anja um zu"
+]
+}
+]
+},
+{
+"id": "B1",
+"name": "B1 · Independent",
+"gen": true,
+"units": [
+{
+"id": "b1u1",
+"title": "Lebenswege",
+"topic": "Biographies, life decisions",
+"grammarTopic": "Präteritum of regular & irregular verbs in written narration",
+"nicos": [
+1,
+8
+],
+"videos": [
+"Learn German with Anja Präteritum",
+"Easy German life story interview"
+]
+},
+{
+"id": "b1u2",
+"title": "Arbeitswelt",
+"topic": "Workplace communication, careers",
+"grammarTopic": "Relative clauses (der/die/das, with prepositions)",
+"nicos": [
+9,
+16
+],
+"videos": [
+"Learn German with Anja relative clauses",
+"Easy German working in Germany"
+]
+},
+{
+"id": "b1u3",
+"title": "Umwelt und Natur",
+"topic": "Environment, climate, sustainability",
+"grammarTopic": "Passive voice (Präsens) with werden",
+"nicos": [
+17,
+24
+],
+"videos": [
+"Learn German with Anja passive voice",
+"Easy German climate environment"
+]
+},
+{
+"id": "b1u4",
+"title": "Medien und Nachrichten",
+"topic": "News, media habits, opinions",
+"grammarTopic": "Connectors: obwohl, trotzdem, deshalb, sondern",
+"nicos": [
+25,
+32
+],
+"videos": [
+"Learn German with Anja obwohl trotzdem",
+"nachrichtenleicht"
+]
+},
+{
+"id": "b1u5",
+"title": "Stress und Wohlbefinden",
+"topic": "Work-life balance, wellbeing",
+"grammarTopic": "Infinitive with zu after verbs & adjectives; ohne/statt … zu",
+"nicos": [
+33,
+40
+],
+"videos": [
+"Learn German with Anja infinitive with zu",
+"Easy German stress work life balance"
+]
+},
+{
+"id": "b1u6",
+"title": "Nachbarn und Zusammenleben",
+"topic": "Living together, conflicts, rules",
+"grammarTopic": "Genitive; wegen, trotz, während",
+"nicos": [
+41,
+48
+],
+"videos": [
+"Learn German with Anja genitive",
+"Easy German neighbours Germany"
+]
+},
+{
+"id": "b1u7",
+"title": "Geld und Konsum",
+"topic": "Money, banking, consumer habits",
+"grammarTopic": "Konjunktiv II for wishes & hypotheticals (wenn ich … hätte, würde ich …)",
+"nicos": [
+49,
+56
+],
+"videos": [
+"Learn German with Anja Konjunktiv II wishes",
+"Easy German money saving Germany"
+]
+},
+{
+"id": "b1u8",
+"title": "Bildung und Lernen",
+"topic": "School system, university, lifelong learning",
+"grammarTopic": "Plusquamperfekt; nachdem, bevor, seitdem",
+"nicos": [
+57,
+64
+],
+"videos": [
+"Learn German with Anja Plusquamperfekt",
+"Easy German university Germany"
+]
+},
+{
+"id": "b1u9",
+"title": "Gesellschaft und Politik",
+"topic": "Society, voting, civic life (Leben in Deutschland)",
+"grammarTopic": "Passive in the past; n-declension",
+"nicos": [
+65,
+70
+],
+"videos": [
+"Learn German with Anja passive past",
+"Easy German politics explained"
+]
+},
+{
+"id": "b1u10",
+"title": "Meinungen und Diskussionen",
+"topic": "Giving opinions, agreeing, disagreeing",
+"grammarTopic": "Two-part connectors (sowohl … als auch, weder … noch, entweder … oder); Redemittel",
+"nicos": [
+71,
+76
+],
+"videos": [
+"Learn German with Anja two-part conjunctions",
+"Easy German street interview opinions"
+]
+}
+]
+},
+{
+"id": "B2",
+"name": "B2 · Confident",
+"gen": true,
+"units": [
+{
+"id": "b2u1",
+"title": "Karriere und Arbeitsmarkt",
+"topic": "Careers, job market, interviews",
+"grammarTopic": "Nominalisation (Nominalstil) vs. verbal style",
+"videos": [
+"Deutsch mit Marija B2 Nominalisierung",
+"Easy German career Germany"
+]
+},
+{
+"id": "b2u2",
+"title": "Wirtschaft und Finanzen",
+"topic": "Economy, companies, personal finance",
+"grammarTopic": "Extended participle attributes (die steigenden Preise, das gestern veröffentlichte Ergebnis)",
+"videos": [
+"German B2 Partizipialattribute",
+"Tagesschau Wirtschaft"
+]
+},
+{
+"id": "b2u3",
+"title": "Wissenschaft und Technik",
+"topic": "Tech, AI, research",
+"grammarTopic": "Passive with modal verbs; alternatives to the passive (sich lassen, -bar, sein + zu)",
+"videos": [
+"German B2 Passiversatz",
+"Easy German technology AI"
+]
+},
+{
+"id": "b2u4",
+"title": "Gesellschaft und Migration",
+"topic": "Migration, integration, diversity",
+"grammarTopic": "Konjunktiv I and indirect speech",
+"videos": [
+"German B2 Konjunktiv I indirekte Rede",
+"Easy German integration Germany"
+]
+},
+{
+"id": "b2u5",
+"title": "Zukunft und Umwelt",
+"topic": "Future scenarios, climate policy",
+"grammarTopic": "Futur I & II; expressing assumptions (wohl, vermutlich, dürfte)",
+"videos": [
+"German B2 Futur II Vermutung",
+"Tagesschau in 100 Sekunden"
+]
+},
+{
+"id": "b2u6",
+"title": "Echte Umgangssprache",
+"topic": "Colloquial German, slang, regional speech",
+"grammarTopic": "Modal particles (doch, ja, mal, halt, eben); colloquial contractions",
+"videos": [
+"Easy German modal particles doch ja mal",
+"Easy German slang words"
+]
+},
+{
+"id": "b2u7",
+"title": "Kultur und Geschichte",
+"topic": "German history, culture, the arts",
+"grammarTopic": "je … desto; Konjunktiv II in the past (hätte … gemacht)",
+"videos": [
+"German B2 je desto",
+"Easy German history Berlin Wall"
+]
+},
+{
+"id": "b2u8",
+"title": "Recht und Verwaltung",
+"topic": "Contracts, rights, official letters",
+"grammarTopic": "Noun-verb combinations (Funktionsverbgefüge: in Kraft treten, eine Entscheidung treffen)",
+"videos": [
+"German B2 Funktionsverbgefüge",
+"Easy German bureaucracy Germany"
+]
+},
+{
+"id": "b2u9",
+"title": "Psychologie und Gesundheit",
+"topic": "Mental load, habits, health system",
+"grammarTopic": "Prepositional adverbs (darauf, worüber) and complex verb-preposition structures",
+"videos": [
+"German B2 Präpositionaladverbien",
+"Easy German health system Germany"
+]
+},
+{
+"id": "b2u10",
+"title": "Argumentieren und Präsentieren",
+"topic": "Debates, presentations, formal writing",
+"grammarTopic": "Argumentation structures; formal letters & essays (Erörterung)",
+"videos": [
+"Deutsch mit Marija B2 Erörterung",
+"German B2 presentation phrases"
+]
+}
+]
+}
+],
+"placement": {
+"vocab": {
+"A2": [
+[
+"die Erfahrung",
+"experience"
+],
+[
+"sich erinnern",
+"to remember"
+],
+[
+"der Umzug",
+"move (to a new home)"
+],
+[
+"die Rechnung",
+"bill / invoice"
+],
+[
+"ausleihen",
+"to borrow"
+],
+[
+"gefährlich",
+"dangerous"
+],
+[
+"die Nachricht",
+"message / news"
+],
+[
+"vorschlagen",
+"to suggest"
+],
+[
+"die Ausbildung",
+"vocational training"
+],
+[
+"pünktlich",
+"on time"
+],
+[
+"der Unterschied",
+"difference"
+],
+[
+"sich beschweren",
+"to complain"
+]
+],
+"B1": [
+[
+"die Voraussetzung",
+"prerequisite"
+],
+[
+"vermeiden",
+"to avoid"
+],
+[
+"die Gelegenheit",
+"opportunity"
+],
+[
+"zuverlässig",
+"reliable"
+],
+[
+"der Zusammenhang",
+"connection / context"
+],
+[
+"beantragen",
+"to apply for (officially)"
+],
+[
+"überzeugen",
+"to convince"
+],
+[
+"die Entscheidung",
+"decision"
+],
+[
+"nachhaltig",
+"sustainable"
+],
+[
+"der Vorteil",
+"advantage"
+],
+[
+"erledigen",
+"to get (something) done"
+],
+[
+"die Umgebung",
+"surroundings"
+]
+],
+"B2": [
+[
+"die Herausforderung",
+"challenge"
+],
+[
+"berücksichtigen",
+"to take into account"
+],
+[
+"ausschlaggebend",
+"decisive"
+],
+[
+"die Maßnahme",
+"measure (action taken)"
+],
+[
+"beeinträchtigen",
+"to impair"
+],
+[
+"vorübergehend",
+"temporary"
+],
+[
+"die Auseinandersetzung",
+"dispute / debate"
+],
+[
+"gewährleisten",
+"to guarantee / ensure"
+],
+[
+"der Aufwand",
+"effort / expense"
+],
+[
+"umfassend",
+"comprehensive"
+],
+[
+"nachvollziehen",
+"to follow / understand (a reasoning)"
+],
+[
+"die Wahrnehmung",
+"perception"
+]
+]
+},
+"grammar": [
+{
+"u": "a1u1",
+"q": "Wir ___ aus Spanien.",
+"o": [
+"sind",
+"seid",
+"sein",
+"bist"
+]
+},
+{
+"u": "a1u2",
+"q": "Du ___ sehr gut Deutsch.",
+"o": [
+"sprichst",
+"sprechst",
+"spricht",
+"sprechen"
+]
+},
+{
+"u": "a1u3",
+"q": "Das ist ___ Schwester.",
+"o": [
+"meine",
+"mein",
+"meinen",
+"meiner"
+]
+},
+{
+"u": "a1u4",
+"q": "Ich habe ___ Zeit.",
+"o": [
+"keine",
+"nicht",
+"kein",
+"keinen"
+]
+},
+{
+"u": "a1u5",
+"q": "Ich kaufe ___ Computer.",
+"o": [
+"einen",
+"ein",
+"eine",
+"einem"
+]
+},
+{
+"u": "a1u7",
+"q": "Der Film fängt um acht Uhr ___.",
+"o": [
+"an",
+"auf",
+"ab",
+"ein"
+]
+},
+{
+"u": "a1u8",
+"q": "Ich ___ heute leider nicht kommen.",
+"o": [
+"kann",
+"kannst",
+"können",
+"könnt"
+]
+},
+{
+"u": "a1u10",
+"q": "Ich fahre mit ___ Bus zur Arbeit.",
+"o": [
+"dem",
+"den",
+"der",
+"das"
+]
+},
+{
+"u": "a1u12",
+"q": "Gestern ___ wir ins Kino gegangen.",
+"o": [
+"sind",
+"haben",
+"waren",
+"hatten"
+]
+},
+{
+"u": "a2u1",
+"q": "Ich freue ___ auf das Wochenende.",
+"o": [
+"mich",
+"mir",
+"sich",
+"dich"
+]
+},
+{
+"u": "a2u2",
+"q": "Als Kind ___ ich nicht schwimmen.",
+"o": [
+"konnte",
+"kann",
+"gekonnt",
+"könne"
+]
+},
+{
+"u": "a2u3",
+"q": "Ich lege das Buch auf ___ Tisch.",
+"o": [
+"den",
+"dem",
+"der",
+"des"
+]
+},
+{
+"u": "a2u4",
+"q": "Which sentence is correct?",
+"o": [
+"Ich lerne Deutsch, weil ich in Berlin arbeite.",
+"Ich lerne Deutsch, weil ich arbeite in Berlin.",
+"Ich lerne Deutsch, weil arbeite ich in Berlin.",
+"Ich lerne Deutsch, weil in Berlin ich arbeite."
+]
+},
+{
+"u": "a2u5",
+"q": "Ich trage heute einen ___ Pullover.",
+"o": [
+"roten",
+"rote",
+"roter",
+"rotes"
+]
+},
+{
+"u": "a2u6",
+"q": "Kannst du ___ bitte helfen?",
+"o": [
+"mir",
+"mich",
+"ich",
+"meiner"
+]
+},
+{
+"u": "a2u7",
+"q": "Weißt du, ___ der Zug Verspätung hat?",
+"o": [
+"ob",
+"wenn",
+"dass",
+"als"
+]
+},
+{
+"u": "a2u8",
+"q": "Ich ___ gern einen Kaffee, bitte. (polite)",
+"o": [
+"hätte",
+"hatte",
+"gehabt",
+"haben"
+]
+},
+{
+"u": "a2u9",
+"q": "Wir warten schon lange ___ den Bus.",
+"o": [
+"auf",
+"für",
+"an",
+"nach"
+]
+},
+{
+"u": "a2u10",
+"q": "Ich gehe zur Bank, ___ Geld abzuheben.",
+"o": [
+"um",
+"für",
+"damit",
+"zu"
+]
+},
+{
+"u": "b1u1",
+"q": "Letztes Jahr ___ sie nach Hamburg.",
+"o": [
+"zog",
+"ziehte",
+"zieht",
+"gezogen"
+]
+},
+{
+"u": "b1u2",
+"q": "Das ist der Mann, ___ ich gestern geholfen habe.",
+"o": [
+"dem",
+"den",
+"der",
+"dessen"
+]
+},
+{
+"u": "b1u3",
+"q": "Das Haus ___ gerade renoviert.",
+"o": [
+"wird",
+"hat",
+"würde",
+"werden"
+]
+},
+{
+"u": "b1u4",
+"q": "___ es regnet, gehen wir spazieren.",
+"o": [
+"Obwohl",
+"Trotzdem",
+"Deshalb",
+"Sondern"
+]
+},
+{
+"u": "b1u5",
+"q": "Ich habe heute keine Lust, ___.",
+"o": [
+"zu kochen",
+"kochen",
+"kochen zu",
+"zum kochen"
+]
+},
+{
+"u": "b1u6",
+"q": "Wegen ___ Wetters bleiben wir zu Hause.",
+"o": [
+"des schlechten",
+"dem schlechten",
+"das schlechte",
+"der schlechte"
+]
+},
+{
+"u": "b1u7",
+"q": "Wenn ich mehr Zeit ___, würde ich mehr reisen.",
+"o": [
+"hätte",
+"habe",
+"hatte",
+"hätten"
+]
+},
+{
+"u": "b1u8",
+"q": "Nachdem er gegessen ___, ging er schlafen.",
+"o": [
+"hatte",
+"hat",
+"habe",
+"hätte"
+]
+},
+{
+"u": "b1u10",
+"q": "Ich trinke ___ Kaffee ___ Tee – nur Wasser.",
+"o": [
+"weder … noch",
+"sowohl … als auch",
+"entweder … oder",
+"nicht nur … sondern auch"
+]
+},
+{
+"u": "b2u1",
+"q": "Nach ___ des Vertrags begann das Projekt.",
+"o": [
+"der Unterzeichnung",
+"dem Unterschreiben",
+"die Unterzeichnung",
+"das Unterzeichnen"
+]
+},
+{
+"u": "b2u2",
+"q": "Die ___ Preise belasten viele Familien.",
+"o": [
+"steigenden",
+"steigende",
+"steigender",
+"gesteigten"
+]
+},
+{
+"u": "b2u3",
+"q": "Das Problem lässt sich leicht ___.",
+"o": [
+"lösen",
+"gelöst",
+"zu lösen",
+"löst"
+]
+},
+{
+"u": "b2u4",
+"q": "Der Minister sagte, er ___ keine Fehler gemacht. (written indirect speech)",
+"o": [
+"habe",
+"hätten",
+"haben",
+"hatte"
+]
+},
+{
+"u": "b2u5",
+"q": "Er wird den Zug wohl verpasst ___.",
+"o": [
+"haben",
+"sein",
+"hat",
+"werden"
+]
+},
+{
+"u": "b2u6",
+"q": "Komm ___ mal vorbei! (friendly invitation)",
+"o": [
+"doch",
+"denn",
+"ob",
+"eben"
+]
+},
+{
+"u": "b2u7",
+"q": "Je mehr ich übe, ___ sicherer werde ich.",
+"o": [
+"desto",
+"als",
+"wie",
+"so"
+]
+},
+{
+"u": "b2u8",
+"q": "Das neue Gesetz tritt am 1. Januar in ___.",
+"o": [
+"Kraft",
+"Macht",
+"Wirkung",
+"Gang"
+]
+},
+{
+"u": "b2u9",
+"q": "___ denkst du gerade?",
+"o": [
+"Woran",
+"Worauf",
+"Wovon",
+"Womit"
+]
+}
+]
+}
+}
