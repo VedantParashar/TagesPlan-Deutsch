@@ -63,7 +63,7 @@ nav button[aria-current=true]{background:var(--ink);color:var(--bg)}
 .links a span{color:var(--mute);font-weight:400;font-size:14px}
 .vlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin:10px 0}
 .w{display:flex;align-items:center;gap:8px;padding:6px 8px;background:var(--card);border-radius:8px;border:1px solid var(--line)}
-.w b{background:linear-gradient(transparent 62%,var(--hlw) 62%);padding:0 2px}
+.w b{font-weight:700}
 .w em{font-style:normal;color:var(--mute);font-size:14px}
 .spk{border:0;background:none;padding:6px;border-radius:8px;flex:none;line-height:0;min-width:36px;min-height:36px}
 .spk svg{width:20px;height:20px}
@@ -159,7 +159,7 @@ const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ds(d)};
 const mondayOf=s=>{const d=parse(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return ds(d)};
 const dow=s=>(parse(s).getDay()+6)%7;
 const today=()=>ds(new Date());
-const VERSION='1.1.0';
+const VERSION='1.1.1';
 const DAYS=['Mo','Di','Mi','Do','Fr','Sa','So'];
 const fmt=(s,o)=>parse(s).toLocaleDateString('de-DE',o||{weekday:'long',day:'numeric',month:'long'});
 const r5=n=>Math.max(5,Math.round(n/5)*5);
